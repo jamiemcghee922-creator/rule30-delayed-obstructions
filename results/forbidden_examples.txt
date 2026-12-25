@@ -1,0 +1,10 @@
+0 10 FORBIDDEN as claimed (2/4 occur)
+1 001 FORBIDDEN as claimed (6/8 occur)
+2 1110 FORBIDDEN as claimed (15/16 occur)
+3 00001 FORBIDDEN as claimed (25/32 occur)
+4 111110 FORBIDDEN as claimed (59/64 occur)
+5 0000001 FORBIDDEN as claimed (123/128 occur)
+6 11111110 FORBIDDEN as claimed (243/256 occur)
+7 000000001 FORBIDDEN as claimed (491/512 occur)
+8 1111111110 FORBIDDEN as claimed (993/1024 occur)
+examples: PASS

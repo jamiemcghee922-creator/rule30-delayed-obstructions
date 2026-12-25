@@ -1,0 +1,15 @@
+== four delayed obstructions ==
+p9_L63: L*-1=62 sat; L*=63 unsat
+p7_L98: L*-1=97 sat; L*=98 unsat
+p8_L112: L*-1=111 sat; L*=112 unsat
+p9_L117: L*-1=116 sat; L*=117 unsat
+p8_L112 core only: unsat size 8
+drop-one results: [(17, 'sat'), (25, 'sat'), (33, 'sat'), (41, 'sat'), (49, 'sat'), (97, 'sat'), (105, 'sat'), (111, 'sat')]
+core times strictly between 49 and 97: [] ; unconstrained times 50..96 count: 47
+
+== gadget survivors at p=8 ==
+11111011 10000010 10101010 agree where A=0: True | k=2: 4/4; k=3: 8/8; k=4: 16/16; k=5: 25/32
+11110111 00000101 01010101 agree where A=0: True | k=2: 4/4; k=3: 8/8; k=4: 16/16; k=5: 26/32
+11101111 00001010 10101010 agree where A=0: True | k=2: 4/4; k=3: 8/8; k=4: 16/16; k=5: 27/32
+other two are cyclic shifts of the first (same shift on A, B0, B1): True
+delayed obstructions and gadgets: PASS

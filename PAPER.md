@@ -1,0 +1,275 @@
+# Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
+
+**Author: Jamie McGhee**  
+**Date: 25 December 2026 (ACST, UTC+9:30)**
+
+**Scope.** This note reports partial structural results about driven right half-planes and finite starting rows in Rule 30. It is **not** a solution of any of the three Wolfram Rule 30 Prize problems.
+
+---
+
+## Abstract
+
+This note collects five findings about Rule 30. They come after the 36-generation hidden-boundary obstruction already published at [github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction), which is mentioned here only as background.
+
+1. **Delayed hidden-boundary obstructions.** Some periodic driver and boundary pairs can be realised on the whole right half-plane for many generations, and then fail at one exact later generation. Four such cases were certified at generations 63, 98, 112 and 117. A later, deeper search found 261 more, the longest at generation 159.
+2. **All-1 driver saturation.** If the driver is always 1, the number of possible boundary traces of length $L$ is exactly $\min(L+1, 10)$, and the boundary is 0 at every time $t \ge 9$.
+3. **Exact maximum trace counts.** The largest number of boundary traces compatible with one pinned hidden-boundary history, $M(L)$, was computed exactly for $L = 1$ to 18.
+4. **No repeatable 2-choice gadgets.** No periodic gadget that offers two boundary choices in each block survives 5 blocks, for periods up to 8.
+5. **A finite-support centre-word threshold.** For starting rows that are zero outside $[-W, W]$, every centre-column word of length $W+1$ occurs (proved for all $W$), and for $W = 0$ to 8 some word of length $W+2$ does not.
+
+The note separates proved results, finite computations and open questions. No claim of novelty is made. The completed literature checks did not find these specific results, but not finding a result is not proof that it is new. The finite computations that can be re-run quickly are reproduced by the scripts in this repository (Section 10).
+
+## 1. Introduction
+
+Rule 30 is a simple rule that updates a row of black and white cells. Wolfram's Rule 30 prizes ask, among other things, whether the centre column from a single black cell is periodic, whether half its cells are black in the long run, and how hard it is to compute.
+
+One way to study these questions is to ask which histories are possible. Suppose some columns are prescribed. Is there a starting row that produces them under Rule 30? If not, that history is an **obstruction**.
+
+The earlier 36-generation obstruction showed that a periodic boundary history can be possible for 35 generations and impossible at 36. The five findings here extend that line of work, count how many histories are possible, test whether choices can be repeated, and ask which centre-column words can come from small starting patterns.
+
+## 2. Setup and notation
+
+**Rule.** Rule 30 updates a row of bits $x(t, j) \in \{0, 1\}$ by
+
+$$x(t+1,\ j) = x(t,\ j-1) \oplus \bigl(x(t,\ j) \lor x(t,\ j+1)\bigr),$$
+
+where $\oplus$ is exclusive OR and $\lor$ is inclusive OR. The column $j$ increases to the right. The **centre column** is $x(t, 0)$.
+
+**Right half-plane, driven.** Most findings concern the cells $j \ge 2$, driven from the left by column $j = 1$:
+
+- the **driver** $a(t) = x(t, 1)$,
+- the **hidden boundary** $r(t) = x(t, 2)$,
+- the free cells $x(t, j)$ for $j \ge 3$.
+
+For a horizon $L$, it is enough to study the finite light cone built from the $L$ initial bits $x(0, 2..L+1)$. A pair (driver, boundary trace) is **realisable** at horizon $L$ if some initial row makes the whole cone obey Rule 30 and produce that trace.
+
+**Two ways of observing the boundary.** These two models must not be mixed up.
+
+- **Direction A (delayed obstructions).** The driver and the boundary are both prescribed at every time $t = 0..L-1$, and every column of the right half-plane cone must obey Rule 30.
+- **3-cell hidden-boundary model (trace counts).** An observer sees only columns $j \in \{-1, 0, 1\}$. Because Rule 30 is left-permutive, the observed columns fix $r(t)$ when $a(t) = 0$, but not when $a(t) = 1$. A history is the driver $a(0..L-2)$ together with a fixed value (a pin) for $r(t)$ at each $t < L-1$ where $a(t) = 0$. The last bit $r(L-1)$ is always free.
+
+**Periodic pairs, blocks and local compatibility.** Several findings repeat a driver word $A$ and a boundary word $B$, both of period $p$. One copy of the period is a **block**. The **block count** $k$ is the number of blocks. After $k$ full blocks the horizon is $L = k p$, and the boundary is prescribed at every time $t = 0..L-1$.
+
+A periodic pair $(A, B)$ is **locally compatible** when
+
+$$B_t = 1 \quad\text{implies}\quad A_t \oplus B_{(t+1) \pmod p} = 1.$$
+
+This is the one-step Rule 30 relation between the driver and the boundary, read around the period. There are $3^p$ locally compatible pairs of period $p$. Every pair that is not locally compatible already fails within two blocks, so the larger searches only need to test the locally compatible pairs.
+
+**Status labels.**
+
+- **Proved / certified:** an analytical proof, or an unsatisfiable (UNSAT) result with a DRAT proof checked independently by reverse unit propagation (RUP).
+- **Finite computation:** an exact computation over a finite range, including an exhaustive sweep or an exact search, reproduced or cross-checked, but not a proof for all sizes.
+- **Open:** not settled by the work so far.
+
+## 3. Background: the published 36-generation obstruction
+
+The earlier obstruction uses the period-9 driver $A =$ `111010011` and the boundary word $C_0 =$ `000010001`, each repeated four times ($L = 36$). With all 36 boundary observations, no initial row works. With only the first 35, one does. The six observations at times $\{8, 10, 17, 19, 28, 29\}$ already force $x(35, 2) = 0$. Exact counts: 1,169,408 solutions at $L = 35$ and 2,338,816 with $r(35)$ free; 0 at $L = 36$. This case was certified and independently audited, and it is published at [github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
+
+## 4. Findings
+
+### 4.1 Finding 1: delayed hidden-boundary obstructions
+
+**Idea.** Take a periodic driver word $A$ and a periodic boundary word $B$, both of period $p$, and repeat them. The **exact obstruction horizon** $L^*$ is the smallest $L$ at which the length-$L$ prefix cannot be realised. The corresponding block count is the smallest $k$ such that $L^* \le k p$.
+
+**The first four cases (certified).** Exhaustive sweeps covered every pair for $p = 1..6$, and every locally compatible pair for $p = 7, 8, 9$. They found four certified obstructions with $L^* > 36$:
+
+| Tag | $(p,\ L^*)$ | Driver $A$ | Boundary $B$ | At $L^*-1$ | At $L^*$ | Minimal core size |
+|---|---|---|---|---|---|---:|
+| p9_L63 | (9, 63) | 010010101 | 010001100 | SAT | UNSAT | 9 |
+| p7_L98 | (7, 98) | 1001001 | 0111001 | SAT | UNSAT | 12 |
+| p8_L112 | (8, 112) | 10111010 | 10101001 | SAT | UNSAT | 8 |
+| p9_L117 | (9, 117) | 010001010 | 110111000 | SAT | UNSAT | 15 |
+
+In words: each pair follows its prescribed periodic boundary for $L^*-1$ generations, and fails exactly at generation $L^*$. For example, $A =$ `1001001` with $B =$ `0111001` survives 97 generations and fails at 98.
+
+For each of the four, $L^*-1$ was checked satisfiable with an explicit initial row, and the UNSAT result at $L^*$ has a trimmed DRAT proof checked by RUP. The minimal cores are irreducible: dropping any one time in the core makes the instance satisfiable again. All eight trimmed DRAT proofs (full instance and core, for each of the four) were re-checked and passed.
+
+The cores are sparse. The size-8 core of p8_L112 has no constrained time between $t = 49$ and $t = 97$.
+
+The accompanying script `scripts/delayed_and_gadgets.py` re-checks the four SAT/UNSAT pairs, and the p8_L112 core, with an independent Z3 encoding of the right half-plane cone. That re-check confirms the SAT and UNSAT outcomes. It does not replace the DRAT certificates.
+
+**Later extension (certified or cross-checked).** A deeper search found **261 new delayed obstructions**, the longest with $L^* = 159$ (p10_L159: driver $A =$ `1111010110`, boundary $B =$ `1010110010`). In short:
+
+- All 100 survivors of periods $p = 1..5$ are proved realisable for infinitely many generations, so none of them can become obstructed later. This is proved.
+- 225 new obstructions among earlier $p = 7, 8, 9$ survivors, reaching $L^* = 108$ ($p = 7$), 138 ($p = 8$) and 155 ($p = 9$).
+- Period $p = 10$: all 59,049 locally compatible pairs were resolved with zero timeouts through $k = 15$ ($L = 150$), with 21 obstructions at $k = 15$. Period $p = 11$: all 177,147 locally compatible pairs were resolved with zero timeouts through $k = 10$ ($L = 110$).
+- All 261 new obstructions have explicit checked witnesses at $L^*-1$ and were cross-checked UNSAT by two solvers at $L^*$. The headline records also have RUP-checked DRAT proofs and irreducible cores.
+- A proposed mechanism: delayed obstructions arise from non-periodic switching that carries a pair across stretches with no obstructions, followed by chains built with a westward operator $\Phi$. Applying $\Phi$ five times to the $p = 10$ wave predicted 15 further obstructions, up to $L^* = 159$.
+
+**Relation to published work.** The closest published result is the prize submission [R30-20261125-0c0abf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-0c0abf) by Dusty Galindo and Codex, "Which Rule 30 strip histories extend to the east?" (25 November 2026). It asks when two prescribed neighbouring columns can be extended a bounded distance to the east. Its criteria depend on how many eastern columns must obey the rule. Let $m$ be the rightmost column required to obey Rule 30, with column $m+1$ free:
+
+| Published criterion | Columns required to obey Rule 30 | Level $m$ |
+|---|---|---|
+| one_column | $C = x(\cdot, 2)$ | $m = 2$ |
+| two_columns (tests T1–T3) | $C$ and $R = x(\cdot, 3)$ | $m = 3$ |
+| width-2 strip Feasible, and no_finite_window_bound | $C$, $R$ and $Z = x(\cdot, 4)$ | $m = 4$ |
+
+The delayed obstructions ask for more: **every** eastern column in the light cone must obey Rule 30. The four first cases pass the published tests, and their length-$L^*$ prefixes extend when only columns up to $m$ must obey the rule, checked for $m = 2..8$ and independently extended to $m = 12$. So the four are not special cases of that result, and it does not imply them. This compares logical content. It is not a novelty claim.
+
+### 4.2 Finding 2: all-1 driver saturation (proved)
+
+**Theorem.** *Under the constant driver $a(t) = 1$ for all $t \ge 0$, with unrestricted initial cells $x(0, j)$, $j \ge 2$, the number of realisable length-$L$ boundary traces $r(0..L-1)$ is*
+
+$$N(1^L) = \min(L+1,\ 10) \qquad \text{for all } L \ge 1.$$
+
+*Every trajectory has $r(t) = 0$ for all $t \ge 9$.*
+
+In plain words: with the driver always 1, the boundary can never have two 1s in a row, and two 0s in a row lock it at 0 for good. The only traces that do not end in zeros alternate, and the alternating run cannot go on past a fixed length. So only ten infinite boundary traces are possible:
+
+$$\{(10)^m 0^\infty : 0 \le m \le 5\} \cup \{0(10)^m 0^\infty : 1 \le m \le 4\}.$$
+
+The proof has four steps: no two 1s in a row; two 0s in a row lock the boundary at 0; the alternating trace of length 10 starting with 0 is impossible, by a case split on $x(0, 4)$; and the same, shifted by one step, rules out a 1 on the boundary at any time $t \ge 9$. An independent algebraic check agrees: the algebraic normal form of $r(t)$ under this driver is zero for $t = 9..18$.
+
+Because the driver is always 1, no pin is ever imposed, so the count is the same in the pinned and unconstrained models.
+
+For contrast, on the left half-plane every driver allows all $2^L$ traces. That difference comes from left-permutivity, which is already known.
+
+The script `scripts/all1_and_centre_words.py` enumerates the realisable traces for $L = 1..20$ and checks both the count and the list of ten traces.
+
+### 4.3 Finding 3: exact maximum trace counts $M(L)$ (finite exact computation)
+
+For a fixed driver, let $N(a; L)$ be the number of distinct realisable boundary traces. The maximum over drivers depends on the model.
+
+- **Pinned maximum** $M_{\text{right}}^{\text{HB}}(L)$: the largest number of realisable traces compatible with one history in the 3-cell model.
+- **Unconstrained maximum** $M_{\text{right}}^{\text{unconst}}(L)$: no pins; the maximum over all drivers of the number of distinct traces some initial row produces.
+
+Pins can only remove traces, so the pinned maximum is at most the unconstrained one.
+
+| $L$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Pinned | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 12 | 15 | 18 | 20 | 23 | 28 | 33 | 38 | 44 | 48 |
+| Unconstrained | 2 | 3 | 4 | 5 | 7 | 9 | 12 | 15 | 19 | 24 | 30 | 36 | — | — | — | — | — | — |
+
+The pinned values for $L = 14..18$ come from an exact branch-and-bound search that uses a proved pruning bound, $M(L) \le M(t)\, M(L-t)$. The pinned-to-0 and pin-0-or-1 readings were compared by brute force for $L = 1..10$ and gave the same maxima. The unconstrained values were computed exhaustively for $L = 1..12$ and are not extended here.
+
+The script `scripts/ML_bruteforce.c` recomputes both pin readings and the unconstrained maximum by brute force for $L = 1..9$. Those values match the table. The larger pinned values, $L = 10..18$, are reported from the earlier exact search and are not recomputed by that brute-force script.
+
+Whether $M(L)$ grows polynomially or exponentially is open.
+
+### 4.4 Finding 4: no repeatable 2-choice gadgets for $p \le 8$ at $k = 5$ (exhaustive computation)
+
+A **repeatable 2-choice gadget** is a driver word $A$ of period $p$ with two different boundary words $B_0$ and $B_1$ of period $p$ that agree wherever $A$ is 0. It **survives $k$ blocks** if every one of the $2^k$ ways of choosing $B_0$ or $B_1$ in each block is realisable on the full right half-plane, at horizon $L = k p$, with the boundary prescribed at every time. If a gadget survived for every $k$, the number of realisable traces would grow at least like $2^k$.
+
+An exhaustive SAT sweep over periods $p = 1..8$ counted the gadgets that survive each number of blocks. The first column, "Both squares realisable", counts pairs $\{B_0, B_1\}$ for which both repeated words $B_0^2$ and $B_1^2$ are realisable.
+
+| Period $p$ | Both squares realisable | All 4 ($k=2$) | All 8 ($k=3$) | All 16 ($k=4$) | All 32 ($k=5$) |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0 | 0 | 0 | 0 | 0 |
+| 2 | 3 | 0 | 0 | 0 | 0 |
+| 3 | 0 | 0 | 0 | 0 | 0 |
+| 4 | 3 | 0 | 0 | 0 | 0 |
+| 5 | 11 | 5 | 0 | 0 | 0 |
+| 6 | 21 | 9 | 1 | 0 | 0 |
+| 7 | 56 | 40 | 12 | 0 | 0 |
+| 8 | 140 | 84 | 20 | 3 | 0 |
+
+Only three gadgets survive $k = 4$: $A =$ `11111011` with $B_0 =$ `10000010`, $B_1 =$ `10101010`, and its two other cyclic shifts. All three fail at $k = 5$. The sweep had zero solver timeouts, and unknown solver results were never counted as UNSAT.
+
+The script `scripts/delayed_and_gadgets.py` re-checks these three gadgets: each agrees on $B_0$ and $B_1$ wherever $A = 0$, each survives $k = 2, 3, 4$, and at $k = 5$ the numbers of realisable choices are 25, 26 and 27 out of 32. The full sweep over all periods $p = 1..8$ is reported from the earlier exhaustive computation and is not re-run by that script.
+
+**Conclusion:** no repeatable 2-choice gadget of period $p \le 8$ survives 5 blocks. Any exponential lower bound on $M(L)$ built from periodic 2-choice gadgets would need period $p \ge 9$, or non-periodic or multi-state constructions. On the left half-plane, every such pair survives for all $k$, again because of left-permutivity.
+
+### 4.5 Finding 5: finite-support centre-word threshold
+
+**Setup.** Consider starting rows that are zero outside $[-W, W]$. Let $L_{\text{forb}}(W)$ be the length of the shortest centre-column word that no such starting row produces.
+
+**Lower bound (proved for all $W$).** For every $W \ge 0$, all $2^{W+1}$ centre-column words of length $W+1$ are produced by starting rows supported on $[-W, W]$. So $L_{\text{forb}}(W) \ge W + 2$ for every $W \ge 0$.
+
+*Proof idea.* Given the wanted word $c(0..W)$, set the right side $x(0, 1..W) = 0$. Evolving the right half-plane, which starts at zero, with the centre column $c$ as its left driver, determines $x(t, 1)$ for $t < W$. Left-permutivity, $x(t, -1) = x(t+1, 0) \oplus (x(t, 0) \lor x(t, 1))$, then fixes the left side $x(0, -W..-1)$ uniquely. The result is supported on $[-W, W]$ and produces the wanted word.
+
+The script `scripts/lower_bound_construction.py` carries out this construction for every word of length $W+1$, for $W = 0..6$ (254 words), and checks that the constructed row is supported on $[-W, W]$ and produces the wanted centre word.
+
+**Equality for small $W$ (finite computation).** $L_{\text{forb}}(W) = W + 2$ for $W = 0..8$:
+
+| $W$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| $L_{\text{forb}}(W)$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| Words of length $W+1$ that occur | 2/2 | 4/4 | 8/8 | 16/16 | 32/32 | 64/64 | 128/128 | 256/256 | 512/512 |
+| Words of length $W+2$ that occur | 2/4 | 6/8 | 15/16 | 25/32 | 59/64 | 123/128 | 243/256 | 491/512 | 993/1024 |
+| Example forbidden word of length $W+2$ | 10 | 001 | 1110 | 00001 | 111110 | 0000001 | 11111110 | 000000001 | 1111111110 |
+
+The same enumeration, extended one step, also finds that every word of length $W+1$ occurs at $W = 9$, and that 2009 of the 2048 words of length $W+2$ occur there. That extra row is a finite check only. It does not settle the equality for all $W \ge 9$.
+
+Whether $L_{\text{forb}}(W) = W + 2$ holds for all $W \ge 9$ is open.
+
+**Relation to known work.** This is closely related to Condrey's result ([arXiv:2609.09431](https://arxiv.org/abs/2609.09431)), which proves that a finite configuration cannot keep a *constant* centre trace beyond a sharp horizon $w+2$. Write $L_{\max}(1, W)$ for the longest constant centre trace that a nonzero starting row supported on $[-W, W]$ can keep. The constant-trace horizon $L_{\max}(1, W) = W + 2$ restates that known result. A general proof of this constant-trace bound for all $W$ is already known from Condrey; no separate proof is offered here. The threshold in this section concerns *arbitrary* centre words, not only constant ones. That arbitrary-word statement was not found in the literature checks.
+
+## 5. Summary of status
+
+| Finding | Proved / certified | Finite computation | Open |
+|---|---|---|---|
+| 1. Delayed | Four cases at 63, 98, 112, 117 certified; all 100 survivors of $p = 1..5$ infinitely realisable | 261 new obstructions, longest $L^* = 159$, with witnesses and two-solver cross-checks; headline records DRAT-checked | How far the delay can grow with $p$; unresolved timeouts; unfinished $p = 11$ extension |
+| 2. All-1 | $N(1^L) = \min(L+1, 10)$; boundary 0 for $t \ge 9$ | Algebraic check for $t = 9..18$; enumeration for $L = 1..20$ | — |
+| 3. Trace counts | Pruning bound used by the search | Pinned $M(L)$ exact for $L = 1..18$; unconstrained for $L = 1..12$ | Polynomial or exponential growth |
+| 4. Gadgets | — | No gadget with $p \le 8$ survives 5 blocks | Periods $p \ge 9$ |
+| 5. Centre words | $L_{\text{forb}}(W) \ge W+2$ for all $W$ | $L_{\text{forb}}(W) = W+2$ for $W = 0..8$ | Equality for $W \ge 9$ |
+
+Exact exhaustive sweeps and exact finite searches are listed under **Finite computation**, matching the status labels in Section 2. They settle the stated finite ranges. They are not proofs for every size.
+
+## 6. Limits
+
+- **Right half-plane only.** The delayed obstructions are obstructions of the driven right half-plane. They do not transfer to the single-seed centre column unless the global zero-background condition is also encoded.
+- **No transfer to the centre column.** When windows of the actual single-seed centre column drive the unconstrained right half-plane, they do not trigger the forcing of the boundary to 0 from $t = 9$ under the all-1 driver. Knowing 24 consecutive centre bits forces at most 0 to 1.33% of the unconstrained right cone. Hidden-boundary obstructions alone cannot prove that the single-seed centre column is aperiodic.
+- **Bounded searches.** The gadget sweep covers $p \le 8$ and $k \le 5$. The centre-word equality is checked only for $W = 0..8$. The deeper delayed-obstruction search has unresolved timeouts, and its $p = 11$ extension to $k = 15$ is unfinished.
+- **Prize questions remain open.** Nothing here settles whether the single-seed centre column is aperiodic, whether its density tends to $1/2$, or whether computing it needs $\Omega(t)$ work.
+- **Not found is not novelty.** The literature checks covered the sources listed in Section 9, including the public prize submissions list as of 25 December 2026 (727 submissions). The 14 submissions added after the 24 December 2026 list were checked at title and abstract level. None of them states delayed hidden-boundary obstructions, all-1 driver saturation, maximum trace counts $M(L)$, repeatable 2-choice gadgets, or an arbitrary-centre-word threshold for finite support. Some other sources were also read only at abstract level.
+
+## 7. Already known results (not claimed as new)
+
+| Result | Where known |
+|---|---|
+| Centre-column algebraic normal form has degree $2t - 1$ | Prize submissions [R30-20261202-1f1003](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-1f1003) and [R30-20261119-cefcc1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-cefcc1) |
+| Edge influences of the centre cell: left edge 1, right edge $2^{-t}$ | Prize submission [R30-20261204-433248](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-433248) |
+| Left-permutivity and unique reconstruction of the left half-plane | NKS notes p. 1087, and [Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit) |
+| Left diagonals eventually periodic | NKS notes p. 871; Rowland (2006) |
+| Finite configurations cannot keep a constant centre trace; horizon $w+2$ | D. L. Condrey, [arXiv:2609.09431](https://arxiv.org/abs/2609.09431) |
+
+## 8. Open questions
+
+1. How far can the largest delay grow with the period $p$?
+2. Can the unresolved timeouts in the deeper delayed-obstruction search be resolved, and the $p = 11$ extension finished?
+3. Does $M(L)$ grow polynomially or exponentially?
+4. Does any repeatable 2-choice gadget with period $p \ge 9$ survive for all block counts?
+5. Does $L_{\text{forb}}(W) = W + 2$ hold for all $W \ge 9$?
+6. Do the delayed obstructions and the published long-range strip phenomenon of R30-20261125-0c0abf share a mechanism?
+
+## 9. References
+
+**Earlier public case study by the author:**
+
+- Jamie McGhee, *The 36-Generation Hidden-Boundary Obstruction in Elementary Cellular Automaton Rule 30*, [https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
+
+**Published sources:**
+
+- Dusty Galindo and Codex, "Which Rule 30 strip histories extend to the east?", prize submission [R30-20261125-0c0abf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-0c0abf), 25 November 2026.
+- David L. Condrey, "Finite Configurations Cannot Generate a Constant Trace in Rule 30", [arXiv:2609.09431](https://arxiv.org/abs/2609.09431), 8 September 2026.
+- E. Rowland, "Local Nested Structure in Rule 30", *Complex Systems* 16 (2006) 239–258.
+- S. Wolfram, *A New Kind of Science* (2002), notes pp. 871 and 1087.
+- Wolfram Institute, Rule30PrizeKit, [https://github.com/WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit).
+- G.P.J.W. Quint and Gemini, "Exact Algebraic Degree 2n - 1, Universal 2n Decision-Tree Bounds, and Signed-Fourier Evasiveness of Rule 30", prize submission [R30-20261202-1f1003](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261202-1f1003).
+- Matthew Payton Ulrey and Antigravity, "Exact Center ANF Degree 2n-1, Fixed-R Right-Fiber Bijections, De Bruijn Chiral Homology, Spatial Anti-Conservation, and 2-Adic Right-Boundary Invariance in Rule 30", prize submission [R30-20261119-cefcc1](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261119-cefcc1).
+- G.P.J.W. Quint and Gemini, "Chiral Lightcone Closing Borders, Exact 2^(-t) Eastern Influence, Straight-Line Boolean Circuits, and Logarithmic Depth Bounds for Rule 30", prize submission [R30-20261204-433248](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261204-433248).
+
+**Nearby prize submissions, listed for context.** These three are not used as sources for any finding above. They are nearby because they study eastern realisability, repetition beside the centre, or delays under periodic driving. They were read at abstract level only, and none of them was found to list the delayed horizons reported here.
+
+- G.P.J.W. Quint and Gemini, "Minimal Tail Automata, Exact Lucas Eastern Realizability, and the 13-State Period-3 Recurrent Wake Necklace", prize submission [R30-20261127-6f6639](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261127-6f6639). Counting laws for one- and two-column eastern realisability.
+- Troy Lowry and OpenAI Codex, "How soon can the readings beside the Rule 30 center repeat?", prize submission [R30-20261122-094213](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261122-094213).
+- Mateo Molina, GPT and Claude, "Exact Synchronization Delays and Nonlocal Absorption Ranks in Periodically Driven Rule 30", prize submission [R30-20261128-63a926](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261128-63a926).
+
+## 10. Data and code availability
+
+The scripts in `scripts/` reproduce the key finite checks of this note. From the repository root, run:
+
+`bash verify_all.sh`
+
+That command checks:
+
+- all-1 driver saturation for $L = 1..20$, including the ten listed traces and the absence of a boundary 1 at times $t = 9..19$;
+- finite-support centre words for $W = 0..9$, and the nine example forbidden words in the Section 4.5 table;
+- the lower-bound construction for $W = 0..6$ (254 words);
+- brute-force $M(L)$ for $L = 1..9$, in both pin readings and in the unconstrained model;
+- the four delayed obstructions, by Z3: 62 SAT / 63 UNSAT, 97 SAT / 98 UNSAT, 111 SAT / 112 UNSAT, and 116 SAT / 117 UNSAT, plus the irreducible size-8 core of p8_L112;
+- the three period-8 gadgets that survive $k = 4$ and fail at $k = 5$.
+
+The scripts need Python 3, a C compiler, and the Python package `z3-solver`. They use relative paths only. The larger searches reported above (the 261 later obstructions, pinned $M(L)$ for $L = 10..18$, and the full gadget sweep for $p = 1..8$) are not re-run by `verify_all.sh`.

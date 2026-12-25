@@ -1,0 +1,8 @@
+W=0: 2 words, construction failures=0
+W=1: 4 words, construction failures=0
+W=2: 8 words, construction failures=0
+W=3: 16 words, construction failures=0
+W=4: 32 words, construction failures=0
+W=5: 64 words, construction failures=0
+W=6: 128 words, construction failures=0
+TOTAL 254 words, failures=0: PASS

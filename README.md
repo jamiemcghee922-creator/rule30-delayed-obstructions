@@ -1,0 +1,63 @@
+# Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
+
+**Author:** Jamie McGhee  
+**Date:** 25 December 2026 (ACST, UTC+9:30)
+
+This repository is a private, GitHub-ready package of one research note. It has not been published from this folder.
+
+## Scope
+
+The note reports five partial structural results about Rule 30:
+
+1. Delayed hidden-boundary obstructions on the driven right half-plane.
+2. All-1 driver saturation: the number of boundary traces is exactly `min(L+1, 10)`.
+3. Exact maximum trace counts `M(L)` over finite ranges.
+4. No repeatable 2-choice gadget of period at most 8 survives 5 blocks.
+5. A finite-support centre-word threshold: every centre word of length `W+1` occurs, and for `W = 0..8` some word of length `W+2` does not.
+
+These are **partial structural results**. They are **not** a solution of any of the three Wolfram Rule 30 Prize problems. The single-seed centre-column questions remain open.
+
+The earlier 36-generation obstruction, used here only as background, is published at [https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
+
+## Files
+
+| Path | Contents |
+|---|---|
+| `PAPER.md` | The note |
+| `PAPER.pdf` | The same note, rendered |
+| `scripts/` | Reproduction scripts, using relative paths |
+| `results/` | Output written by `verify_all.sh` |
+| `verify_all.sh` | One-command check of the key finite claims |
+| `LICENSE` | MIT for the code; CC BY 4.0 for the note |
+| `SHA256SUMS.txt` | Checksums of the packaged files |
+
+## Quick start
+
+Requirements: Python 3, a C compiler, and the Python package `z3-solver`.
+
+```bash
+bash verify_all.sh
+```
+
+If `z3-solver` is missing and `uv` is available, the script installs `z3-solver` into a local `.venv`. Otherwise install it first:
+
+```bash
+python3 -m pip install z3-solver
+```
+
+The command exits with status 0 only if every checked claim matches the paper. It checks:
+
+- all-1 driver saturation for `L = 1..20`;
+- finite-support centre words for `W = 0..9`, and the nine example forbidden words;
+- the lower-bound construction for `W = 0..6` (254 words);
+- brute-force `M(L)` for `L = 1..9`;
+- the four delayed obstructions by Z3: 62 SAT / 63 UNSAT, 97 SAT / 98 UNSAT, 111 SAT / 112 UNSAT, 116 SAT / 117 UNSAT;
+- the three period-8 gadgets that survive 4 blocks and fail at 5 blocks.
+
+It does not re-run the larger searches reported in the note: the 261 later delayed obstructions, pinned `M(L)` for `L = 10..18`, or the full gadget sweep for periods 1 to 8.
+
+## Licence
+
+The source code (`scripts/` and `verify_all.sh`) is under the MIT License.
+The note (`PAPER.md` and `PAPER.pdf`) is under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+See `LICENSE`.
