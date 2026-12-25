@@ -1,0 +1,20 @@
+{
+  "title": "Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints",
+  "creators": [
+    {
+      "name": "McGhee, Jamie"
+    }
+  ],
+  "description": "Five partial structural results on driven right half-planes and finite starting rows in Rule 30, including delayed hidden-boundary obstructions and all-1 driver saturation. The note also gives exact maximum trace counts, a limit on short repeatable gadgets, and a finite-support centre-word threshold.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "keywords": [
+    "Rule 30",
+    "elementary cellular automata",
+    "cellular automata",
+    "hidden-boundary obstruction",
+    "centre column",
+    "boundary traces"
+  ]
+}

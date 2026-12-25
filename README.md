@@ -3,7 +3,7 @@
 **Author:** Jamie McGhee  
 **Date:** 25 December 2026 (ACST, UTC+9:30)
 
-This repository is a private, GitHub-ready package of one research note. It has not been published from this folder.
+This repository contains the paper PDF, reproducible verification scripts, and datasets for this research note.
 
 ## Scope
 
