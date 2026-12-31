@@ -1,0 +1,9 @@
+W=2: length 4; rows 32; occurring 15/16; missing 1: 1110
+  matches Lean set: True; matches Section 4.5 table: True; matches Section 4.6 table: True
+W=3: length 5; rows 128; occurring 25/32; missing 7: 00001 01011 01111 10011 10110 11010 11111
+  matches Lean set: True; matches Section 4.5 table: True; matches Section 4.6 table: True
+W=4: length 6; rows 512; occurring 59/64; missing 5: 001110 010111 011110 111011 111110
+  matches Lean set: True; matches Section 4.5 table: True; matches Section 4.6 table: True
+W=5: length 7; rows 2048; occurring 123/128; missing 5: 0000001 0111111 1001111 1101111 1111111
+  matches Lean set: True; matches Section 4.5 table: True; matches Section 4.6 table: True
+missing words, W = 2..5: PASS

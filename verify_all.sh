@@ -19,6 +19,10 @@ echo "== Finding 5: lower-bound construction, W = 0..6 =="
 python3 scripts/lower_bound_construction.py | tee results/lower_bound_construction.txt
 echo
 
+echo "== Finding 5: exact missing centre words, W = 2..5 =="
+python3 scripts/missing_words_W2_5.py | tee results/missing_words_W2_5.txt
+echo
+
 echo "== Finding 3: brute-force M(L), L = 1..9 =="
 cc -O2 -o build/ML_bruteforce scripts/ML_bruteforce.c
 ./build/ML_bruteforce 9 | tee results/ML_bruteforce.txt
@@ -62,6 +66,19 @@ if ! python3 -c "import z3" >/dev/null 2>&1; then
   fi
 fi
 "$PY" scripts/delayed_and_gadgets.py | tee results/delayed_and_gadgets.txt
+echo
+
+echo "== Optional: Lean proofs of exact missing centre words, W = 2..5 =="
+if command -v lean >/dev/null 2>&1; then
+  (
+    cd lean
+    mkdir -p .olean
+    lean -DwarningAsError=true UpperW234.lean -o .olean/UpperW234.olean
+    LEAN_PATH="$PWD/.olean" lean -DwarningAsError=true UpperW5.lean
+  )
+else
+  echo "Skipped: lean is not on PATH. The Lean proofs are optional."
+fi
 echo
 
 echo "All checks passed."

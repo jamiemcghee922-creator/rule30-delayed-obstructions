@@ -25,7 +25,7 @@ SOFTWARE.
 NOTE ON THE PAPER
 
 The MIT License above applies to the source code in this repository
-(scripts/ and verify_all.sh).
+(scripts/, lean/ and verify_all.sh).
 
 The note (PAPER.md and PAPER.pdf) is licensed separately under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):

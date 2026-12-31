@@ -1,7 +1,8 @@
 # Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
 
 **Author: Jamie McGhee**  
-**Date: 25 December 2026 (ACST, UTC+9:30)**
+**Date: 25 December 2026 (ACST, UTC+9:30)**  
+**Version: v1.1.0**
 
 **Scope.** This note reports partial structural results about driven right half-planes and finite starting rows in Rule 30. It is **not** a solution of any of the three Wolfram Rule 30 Prize problems.
 
@@ -15,7 +16,7 @@ This note collects five findings about Rule 30. They come after the 36-generatio
 2. **All-1 driver saturation.** If the driver is always 1, the number of possible boundary traces of length $L$ is exactly $\min(L+1, 10)$, and the boundary is 0 at every time $t \ge 9$.
 3. **Exact maximum trace counts.** The largest number of boundary traces compatible with one pinned hidden-boundary history, $M(L)$, was computed exactly for $L = 1$ to 18.
 4. **No repeatable 2-choice gadgets.** No periodic gadget that offers two boundary choices in each block survives 5 blocks, for periods up to 8.
-5. **A finite-support centre-word threshold.** For starting rows that are zero outside $[-W, W]$, every centre-column word of length $W+1$ occurs (proved for all $W$), and for $W = 0$ to 8 some word of length $W+2$ does not.
+5. **A finite-support centre-word threshold.** For starting rows that are zero outside $[-W, W]$, every centre-column word of length $W+1$ occurs (proved for all $W$), and for $W = 0$ to 8 some word of length $W+2$ does not. For $W = 2$ to 5, the exact sets of missing words of length $W+2$ are listed and proved in Lean (Section 4.6, added in v1.1.0).
 
 The note separates proved results, finite computations and open questions. No claim of novelty is made. The completed literature checks did not find these specific results, but not finding a result is not proof that it is new. The finite computations that can be re-run quickly are reproduced by the scripts in this repository (Section 10).
 
@@ -199,6 +200,23 @@ Whether $L_{\text{forb}}(W) = W + 2$ holds for all $W \ge 9$ is open.
 
 **Relation to known work.** This is closely related to Condrey's result ([arXiv:2609.09431](https://arxiv.org/abs/2609.09431)), which proves that a finite configuration cannot keep a *constant* centre trace beyond a sharp horizon $w+2$. Write $L_{\max}(1, W)$ for the longest constant centre trace that a nonzero starting row supported on $[-W, W]$ can keep. The constant-trace horizon $L_{\max}(1, W) = W + 2$ restates that known result. A general proof of this constant-trace bound for all $W$ is already known from Condrey; no separate proof is offered here. The threshold in this section concerns *arbitrary* centre words, not only constant ones. That arbitrary-word statement was not found in the literature checks.
 
+### 4.6 Exact missing centre words for $W = 2$ to 5 (added in v1.1.0)
+
+**Result (proved in Lean).** Use the setup of Section 4.5. A centre-column word starts at time $t = 0$. For each $W$ from 2 to 5, the following table lists **every** word of length $W+2$ that no starting row supported on $[-W, W]$ produces. Every other word of that length is produced by at least one such row.
+
+| Width | Length $W+2$ | Words that occur | Number missing | Exact set of missing words |
+|---:|---:|---:|---:|---|
+| 2 | 4 | 15/16 | 1 | `1110` |
+| 3 | 5 | 25/32 | 7 | `00001`, `01011`, `01111`, `10011`, `10110`, `11010`, `11111` |
+| 4 | 6 | 59/64 | 5 | `001110`, `010111`, `011110`, `111011`, `111110` |
+| 5 | 7 | 123/128 | 5 | `0000001`, `0111111`, `1001111`, `1101111`, `1111111` |
+
+**Verification.** In Lean 4.35.0, `lean/UpperW234.lean` proves the sets for $W = 2, 3, 4$, and `lean/UpperW5.lean` proves the set for $W = 5$. Build instructions are in `lean/README.md`. The theorems `W2_forbidden_iff`, `W3_forbidden_iff`, `W4_forbidden_iff` and `W5_forbidden_iff` state, for each of these widths, that a word of length $W+2$ is missing if and only if it belongs to the listed set. The proofs reduce the statement to the finitely many starting rows and check those cases in Lean's kernel. They use no `sorry`, no `native_decide` and no Mathlib. The independent Python script `scripts/missing_words_W2_5.py` enumerates all $2^{2W+1}$ starting rows for each of these widths. Its output, `results/missing_words_W2_5.txt`, agrees exactly with the Lean sets, the table above and the counts and example words in Section 4.5.
+
+**Relation to known work.** The two all-1 missing words, `11111` for $W = 3$ and `1111111` for $W = 5$, were already explained by Condrey (arXiv:2609.09431). His result says that a nonzero starting row supported on $[-W, W]$ whose initial centre cell is 1 can keep a constant centre for at most $2\lfloor W/2 \rfloor + 2$ steps. For odd $W$, that is $W+1$ steps, so the all-1 word of length $W+2$ cannot occur. The remaining words were not found in the literature we searched. This does not make them proven new, and no claim of novelty is made.
+
+**Limits.** This is a finite, partial result for four widths only. It does not give a formula for the missing words or settle whether $L_{\text{forb}}(W) = W+2$ for larger $W$. It considers all starting rows supported on $[-W, W]$, not the long-term centre column of a single black cell, and it does not bear on any of the three Wolfram Rule 30 Prize problems.
+
 ## 5. Summary of status
 
 | Finding | Proved / certified | Finite computation | Open |
@@ -207,7 +225,7 @@ Whether $L_{\text{forb}}(W) = W + 2$ holds for all $W \ge 9$ is open.
 | 2. All-1 | $N(1^L) = \min(L+1, 10)$; boundary 0 for $t \ge 9$ | Algebraic check for $t = 9..18$; enumeration for $L = 1..20$ | — |
 | 3. Trace counts | Pruning bound used by the search | Pinned $M(L)$ exact for $L = 1..18$; unconstrained for $L = 1..12$ | Polynomial or exponential growth |
 | 4. Gadgets | — | No gadget with $p \le 8$ survives 5 blocks | Periods $p \ge 9$ |
-| 5. Centre words | $L_{\text{forb}}(W) \ge W+2$ for all $W$ | $L_{\text{forb}}(W) = W+2$ for $W = 0..8$ | Equality for $W \ge 9$ |
+| 5. Centre words | $L_{\text{forb}}(W) \ge W+2$ for all $W$; exact missing-word sets for $W = 2..5$ (Lean) | $L_{\text{forb}}(W) = W+2$ for $W = 0..8$ | Equality for $W \ge 9$ |
 
 Exact exhaustive sweeps and exact finite searches are listed under **Finite computation**, matching the status labels in Section 2. They settle the stated finite ranges. They are not proofs for every size.
 
@@ -275,6 +293,7 @@ That command checks:
 - all-1 driver saturation for $L = 1..20$, including the ten listed traces and the absence of a boundary 1 at times $t = 9..19$;
 - finite-support centre words for $W = 0..9$, and the nine example forbidden words in the Section 4.5 table;
 - the lower-bound construction for $W = 0..6$ (254 words);
+- the exact missing centre words of length $W+2$ for $W = 2..5$ (Section 4.6);
 - brute-force $M(L)$ for $L = 1..9$, in both pin readings and in the unconstrained model;
 - the four delayed obstructions, by Z3: 62 SAT / 63 UNSAT, 97 SAT / 98 UNSAT, 111 SAT / 112 UNSAT, and 116 SAT / 117 UNSAT, plus the irreducible size-8 core of p8_L112;
 - the three period-8 gadgets that survive $k = 4$ and fail at $k = 5$.
