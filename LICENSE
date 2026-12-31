@@ -27,6 +27,12 @@ NOTE ON THE PAPER
 The MIT License above applies to the source code in this repository
 (scripts/, lean/ and verify_all.sh).
 
+It covers only the files written for this repository. The Wolfram Institute's
+Rule30PrizeKit is not included: no kit code is shipped in this repository.
+At build time, lean/fetch_kit.sh fetches the kit at the pinned commit
+092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814 into the git-ignored directory
+lean/vendor/. See the kit repository for the kit's own terms.
+
 The note (PAPER.md and PAPER.pdf) is licensed separately under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/

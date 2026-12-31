@@ -1,8 +1,8 @@
 # Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
 
 **Author:** Jamie McGhee  
-**Date:** 25 December 2026 (ACST, UTC+9:30)  
-**Version:** v1.1.0
+**Date:** 31 December 2026 (ACST, UTC+9:30)  
+**Version:** v1.2.0
 
 This repository contains the paper PDF, reproducible verification scripts, and datasets for this research note.
 
@@ -16,6 +16,8 @@ The note reports five partial structural results about Rule 30:
 4. No repeatable 2-choice gadget of period at most 8 survives 5 blocks.
 5. A finite-support centre-word threshold: every centre word of length `W+1` occurs, and for `W = 0..8` some word of length `W+2` does not. Added in v1.1.0 (Section 4.6): the exact sets of missing centre words of length `W+2` for `W = 2..5`, proved in Lean (`lean/UpperW234.lean` and `lean/UpperW5.lean`; see `lean/README.md`) and recomputed by `scripts/missing_words_W2_5.py`. The all-1 missing words follow from Condrey, [arXiv:2609.09431](https://arxiv.org/abs/2609.09431).
 
+Added in v1.2.0 (Section 4.7): for single-seed Rule 30, no two eventually white left diagonals are 6 or 7 apart, and the leading coefficient of the logarithmic lower bound on the settled left front improves from 6 to 8. Proved in Lean (`lean/LeftSettling.lean` and `lean/PeriodicWhiteWitness.lean`). This is a constant-factor improvement, not a prize result.
+
 These are **partial structural results**. They are **not** a solution of any of the three Wolfram Rule 30 Prize problems. The single-seed centre-column questions remain open.
 
 The earlier 36-generation obstruction, used here only as background, is published at [https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
@@ -28,7 +30,7 @@ The earlier 36-generation obstruction, used here only as background, is publishe
 | `PAPER.pdf` | The same note, rendered |
 | `scripts/` | Reproduction scripts, using relative paths |
 | `results/` | Output written by `verify_all.sh` |
-| `lean/` | Lean 4 proofs of the exact missing centre words in Section 4.6, with build instructions |
+| `lean/` | Lean 4 proofs of the exact missing centre words in Section 4.6, and of the left-diagonal settling results in Section 4.7 (added in v1.2.0), with build instructions |
 | `verify_all.sh` | One-command check of the key finite claims |
 | `LICENSE` | MIT for the code; CC BY 4.0 for the note |
 | `SHA256SUMS.txt` | Checksums of the packaged files |
@@ -57,7 +59,7 @@ The command exits with status 0 only if every checked claim matches the paper. I
 - the four delayed obstructions by Z3: 62 SAT / 63 UNSAT, 97 SAT / 98 UNSAT, 111 SAT / 112 UNSAT, 116 SAT / 117 UNSAT;
 - the three period-8 gadgets that survive 4 blocks and fail at 5 blocks.
 
-The same command also runs the optional Lean proofs if `lean` is on PATH (Lean 4.35.0; about 2 minutes and about 8 GB of memory). If `lean` is not on PATH, this step is skipped.
+The same command also runs the optional Lean proofs if `lean` is on PATH (Lean 4.35.0; about 2 minutes and about 8 GB of memory). If `lean` is not on PATH, this step is skipped. From v1.2.0 it also builds the Section 4.7 proofs (`lean/build_v1_2.sh`). That build fetches the Wolfram Institute's Rule30PrizeKit at the pinned commit `092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814` into the git-ignored `lean/vendor/`, so the first run needs git and network access. The kit is not redistributed, and no kit code is included in this repository.
 
 It does not re-run the larger searches reported in the note: the 261 later delayed obstructions, pinned `M(L)` for `L = 10..18`, or the full gadget sweep for periods 1 to 8.
 

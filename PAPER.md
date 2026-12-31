@@ -1,8 +1,8 @@
 # Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
 
 **Author: Jamie McGhee**  
-**Date: 25 December 2026 (ACST, UTC+9:30)**  
-**Version: v1.1.0**
+**Date: 31 December 2026 (ACST, UTC+9:30)**  
+**Version: v1.2.0**
 
 **Scope.** This note reports partial structural results about driven right half-planes and finite starting rows in Rule 30. It is **not** a solution of any of the three Wolfram Rule 30 Prize problems.
 
@@ -217,6 +217,48 @@ Whether $L_{\text{forb}}(W) = W + 2$ holds for all $W \ge 9$ is open.
 
 **Limits.** This is a finite, partial result for four widths only. It does not give a formula for the missing words or settle whether $L_{\text{forb}}(W) = W+2$ for larger $W$. It considers all starting rows supported on $[-W, W]$, not the long-term centre column of a single black cell, and it does not bear on any of the three Wolfram Rule 30 Prize problems.
 
+### 4.7 Left-diagonal settling: gaps 6 and 7 between eventually white diagonals (added in v1.2.0)
+
+**Setup.** This section uses single-seed Rule 30, $x(t+1, i) = x(t, i-1) \oplus (x(t, i) \lor x(t, i+1))$, started from one black cell at the origin. Following the Wolfram Institute's Rule30PrizeKit, the left diagonal of depth $j$ is $D_j(t) = x(t, j - t)$, so that
+
+$$D_{j+2}(t+1) = D_j(t) \oplus (D_{j+1}(t) \lor D_{j+2}(t)).$$
+
+A left diagonal is *eventually white* if $D_j(t) = 0$ for all large $t$ (`EvWhite (D j)`). Write $\mathrm{whiteCount}(j)$ for the number of eventually white left diagonals with index at most $j$ (`Rule30LeftReset.whiteCount`). Every left diagonal is eventually periodic, and `Rule30FrontLaw.frontBound k` is the kit's explicit upper bound on the time from which $D_k$ follows its eventual period. Let $F(s)$ be the largest $j$ with $\mathrm{frontBound}(j) \le s$. Since $D_j$ is settled from time $\mathrm{frontBound}(j)$ onward, every left diagonal of index at most $F(s)$ has settled by row $s$.
+
+The kit proves that two eventually white left diagonals are at least 5 apart (`no_white_gap_two`, `no_white_gap_three`, `no_white_gap_four`, `white_spacing`), that a gap of exactly 5 can start only at index 2 (`gap_five_origin`), and hence $6\,\mathrm{whiteCount}(j) \le j + 5$ (`whiteCount_bound`). The kit also proves $\mathrm{frontBound}(k) \le 2^k$ (`frontBound_le_two_pow`), which gives $F(s) \ge \lfloor \log_2 s \rfloor$. Its stronger baseline already follows from `Rule30WhiteSpacing.whiteCount_bound`, combined with `Rule30FrontLaw.frontBound_le_periodSum` and `Rule30WhiteRunLogMargin.left_driver`: the last lemma states that if $i \le 6c$, then $D_i$ is periodic with period $2^c$ from time $1 + 6c \cdot 2^c$ onward. Together these give a logarithmic lower bound on the settled front with leading coefficient 6.
+
+**Result (proved in Lean).**
+
+1. **No gap 6** (`LeftSettling.no_white_gap_six`). For every $j$, $D_j$ and $D_{j+6}$ are not both eventually white.
+2. **No gap 7** (`LeftSettling.no_white_gap_seven`). For every $j$, $D_j$ and $D_{j+7}$ are not both eventually white.
+3. **Spacing** (`LeftSettling.white_spacing_eight`). If $i < j$, $i \ne 2$, and $D_i$ and $D_j$ are both eventually white, then $i + 8 \le j$.
+4. **Count** (`LeftSettling.whiteCount_bound_eight`). For every $j$, $8\,\mathrm{whiteCount}(j) \le j + 9$. The bound is tight at $j = 7$, where $D_2$ and $D_7$ are eventually white.
+5. **Settling bound** (`LeftSettling.frontBound_le_pow_div_eight`). For every $k$,
+
+$$\mathrm{frontBound}(k) \le 16 \cdot 2^{\lfloor (k+8)/8 \rfloor}.$$
+
+6. **Logarithmic lower bound** (`LeftSettling.left_settling_log_lower_bound_eight`). For every $s \ge 32$ and every $j$ with $j + 1 \le 8 \lfloor \log_2 (s/16) \rfloor$, $\mathrm{frontBound}(j) \le s$, and $D_j(t + 2^{\mathrm{whiteCount}(j)}) = D_j(t)$ for all $t \ge s$. In particular, for $s \ge 32$,
+
+$$F(s) \ge 8 \lfloor \log_2 (s/16) \rfloor - 1.$$
+
+The file also keeps the earlier, weaker gap-6 results: `white_spacing_seven`, `whiteCount_bound_seven` ($7\,\mathrm{whiteCount}(j) \le j + 7$), `frontBound_le_pow_div_seven` ($\mathrm{frontBound}(k) \le 14 \cdot 2^{\lfloor (k+6)/7 \rfloor}$) and `left_settling_log_lower_bound_seven`. The last gives $F(s) \ge 7 \lfloor \log_2 (s/14) \rfloor$ for $s \ge 14$. These are kept because the inverted bound from the gap-6 result is **not** always smaller than the gap-7 one: the two agree at $s = 32$ (both give 7), the gap-7 bound is smaller at 1016 values of $s$ in $56 \le s \le 4095$ (for example $s = 56$: 7 against 14), and the gap-7 bound is larger for large $s$ (63 against 56 at $s = 4096$). For each $s$, the larger of the two lower bounds applies.
+
+**Proof sketches.**
+
+*Gap 6.* Suppose $D_j$ and $D_{j+6}$ are eventually white. After $D_{j+2}$ has become black (`D_black_after_white`), the recurrence and the eventual equality $D_{j+4} = D_{j+5}$ forced by the white $D_{j+6}$ (`D_white_of_eq`) give, for all large $t$, both $D_{j+4}(t+1) = \lnot(D_{j+3}(t) \lor D_{j+4}(t))$ and $D_{j+4}(t+1) = D_{j+3}(t) \oplus D_{j+4}(t)$. Checking the two consecutive steps from any of the four states of $(D_{j+3}, D_{j+4})$ gives a contradiction.
+
+*Gap 7.* Suppose $D_j$ and $D_{j+7}$ are eventually white. Solving the forward constraints between them forces $D_{j+1}$ to be eventually one phase of the period-4 word `1110` (`gap_seven_profile`). The backward form of the recurrence, $D_m(t) = D_{m+2}(t+1) \oplus (D_{m+1}(t) \lor D_{m+2}(t))$ (`D_bwd`), is then applied five diagonals backward from $(D_j, D_{j+1})$. It forces $D_{j-5}$ to be eventually black (`gap_seven_bwd_black`), and the kit's `white_before_black` then makes $D_{j-7}$ eventually white. So $D_{j-7}$ and $D_j$ form another gap-7 pair. Strong induction on $j$ reduces to $j < 7$. There the kit's spacing forces $j = 2$, because $D_2$ is eventually white. At $j = 2$, $D_3$ alternates at every step from time $t = 2$ onward, which contradicts the period-4 word `1110`.
+
+*Count and settling.* Items 1 and 2, together with the kit's `white_spacing_six`, give the spacing in item 3. The general lemma `count_of_separated_whites` then gives item 4, and likewise the count bound with coefficient 7. It goes forward through the indices, recording the most recent eventually white diagonal beyond index 2 and adding the minimum spacing each time a new one appears. By the kit's `D_evper_pow_whiteCount`, $D_j$ is eventually periodic with period $2^{\mathrm{whiteCount}(j)}$, hence with period $2^{\lfloor (j+9)/8 \rfloor}$. The kit's `frontBound_le_periodSum` bounds $\mathrm{frontBound}(k)$ by $1 + \sum_{j<k} f(j)$ when $D_j$ is eventually $f(j)$-periodic. Summing the geometric series gives item 5. Item 6 follows by inverting item 5.
+
+**Verification.** In Lean 4.35.0, `lean/LeftSettling.lean` proves items 1 to 6 and the gap-6 versions. It imports `Rule30WhiteSpacing` from the kit. At build time, `lean/fetch_kit.sh` clones `WolframInstitute/Rule30PrizeKit` into the git-ignored directory `lean/vendor/` and checks out commit `092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814` (main, committed 30 December 2026, 21:21 ACST). The build compiles the 23 kit modules in the import closure of `Rule30WhiteSpacing`. The kit is not redistributed, and no kit code is included in this repository. `lean/LeftSettling.lean` and `lean/PeriodicWhiteWitness.lean` are under the MIT licence, like the rest of `lean/`. The first build needs git and network access. Build instructions are in `lean/README.md`, and `bash verify_all.sh` runs the build if `lean` is on PATH. The proofs use no `sorry`, no `native_decide`, no Mathlib and no custom axioms. Every listed theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The file `lean/PeriodicWhiteWitness.lean` proves the small lemma used in the conditional remark below, with the same axioms.
+
+**Relation to known work.** Left diagonals being eventually periodic is stated in NKS, p. 871, and studied by Rowland (2006). Jen (1986, 1990) proves column aperiodicity results for one-dimensional cellular automata. Nersissian (arXiv:2609.25077) proves lower bounds on diagonal periods. The spacing, counting and settling results used as the starting point are from Rule30PrizeKit, mainly `Rule30WhiteSpacing`, `Rule30FrontLaw`, `Rule30LeftUnbounded`, `Rule30LeftReset`, `Rule30SettledBarrierEffective`, `Rule30WhiteRunLogMargin` and `Rule30Diagonals`. The results of this section were not found in the sources checked: Rule30PrizeKit main at commit `092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814` (pulled 31 December 2026), Nersissian (arXiv:2609.25077), Rowland (2006), Jen (1986, 1990), and NKS pp. 871 and 1087. This does not make them proven new, and no claim of novelty is made.
+
+**Limits.** This is a modest constant-factor improvement. The exclusions of gaps 6 and 7 improve the leading coefficient of the logarithmic lower bound on $F(s)$ from 6 to 8. The baseline coefficient 6 is already available from the kit by combining `Rule30WhiteSpacing.whiteCount_bound` with `Rule30FrontLaw.frontBound_le_periodSum` and `Rule30WhiteRunLogMargin.left_driver`. The bound is still logarithmic, so the settled left front is only proved to grow at least like a constant times $\log s$. It is not a solution of any of the three Wolfram Rule 30 Prize problems. The hypothesis (H) of the remark below remains open, and these bounds do not give it, because a logarithmic front does not give a linear one. Numerically the front looks linear: the eventually white left diagonals found up to row 6000 are at depths 2, 7, 28 and 399, which is consistent with a front growing linearly, but this is finite evidence only. The same method does not seem to extend to gap 8 by a short local argument: the forward constraints for a gap-8 white pair leave a set of profiles with positive topological entropy (about 0.4057 bits per step). This is a heuristic observation, not a proof that gap 8 is possible or that no elimination exists.
+
+**Remark (conditional; (H) is not proved here).** Suppose there are a real $v$ with $0 < v \le 3/4$ and an integer $S_0$ such that, for every $s \ge S_0$, the diagonal $r_s = \lfloor v s \rfloor$ has settled by time $s$ and its eventual period satisfies $P(r_s) \le v s / 8$. Call this (H). If a left diagonal $r$ repeats with period $P \ge 1$ from time $s$ on, and $r \ge 2P$, then some cell among $D_{r-2P}(s), \ldots, D_r(s)$ is white (`periodic_white_witness`). Under (H), this puts a white cell in $[-(s - \lceil vs/4 \rceil),\, s - \lceil vs/4 \rceil]$ on every late row $s$. By an earlier reduction that is not formalised in this repository, this gives: for every real $\delta$ with $0 < \delta < 4\varepsilon/(10 + 5\varepsilon)$, where $\varepsilon = v/4$, every white centre run starting at $a \ge A_0$ has length $L \le (1 - \delta)a + 3$, for some $A_0$. This implication is conditional on (H). Nothing in Section 4.7 proves (H).
+
 ## 5. Summary of status
 
 | Finding | Proved / certified | Finite computation | Open |
@@ -264,8 +306,10 @@ Exact exhaustive sweeps and exact finite searches are listed under **Finite comp
 
 **Published sources:**
 
-- Wolfram Institute, *Rule30PrizeKit* (Lean 4 library), [https://github.com/WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): `Rule30FiniteBlackRuns.nine_black` (first committed 17 October 2026) and `Rule30Realization.column_realizable_unique` (first committed 16 October 2026).
-- E. Jen, "Global properties of cellular automata", *J. Stat. Phys.* 43 (1986) 219–242.
+- Wolfram Institute, *Rule30PrizeKit* (Lean 4 library), [https://github.com/WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): `Rule30FiniteBlackRuns.nine_black` (first committed 17 October 2026) and `Rule30Realization.column_realizable_unique` (first committed 16 October 2026). Main at commit `092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814` (committed 30 December 2026, 21:21 ACST; checked 31 December 2026). Modules used in Section 4.7: `Rule30WhiteSpacing`, `Rule30FrontLaw`, `Rule30LeftUnbounded`, `Rule30LeftReset`, `Rule30SettledBarrierEffective`, `Rule30Diagonals` and `Rule30WhiteRunLogMargin`, with their imports. `Rule30WhiteRunLogMargin` contains `left_driver`, part of the baseline settling bound, and `no_black_strip`, of which `periodic_white_witness` is a variant.
+- E. Jen, "Global properties of cellular automata", *J. Stat. Phys.* 43 (1986) 219–242, DOI [10.1007/BF01010579](https://doi.org/10.1007/BF01010579).
+- E. Jen, "Aperiodicity in one-dimensional cellular automata", *Physica D* 45 (1990) 3–18, DOI [10.1016/0167-2789(90)90169-P](https://doi.org/10.1016/0167-2789(90)90169-P).
+- T. Nersissian, "Diagonal Periods and Newton Supports of Rules 30, 86 and 135", [arXiv:2609.25077](https://arxiv.org/abs/2609.25077).
 
 - Dusty Galindo and Codex, "Which Rule 30 strip histories extend to the east?", prize submission [R30-20261125-0c0abf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-0c0abf), 25 November 2026.
 - David L. Condrey, "Finite Configurations Cannot Generate a Constant Trace in Rule 30", [arXiv:2609.09431](https://arxiv.org/abs/2609.09431), 8 September 2026.

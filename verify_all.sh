@@ -81,4 +81,16 @@ else
 fi
 echo
 
+echo "== Optional: Lean proofs of left-diagonal settling, Section 4.7 (LeftSettling) =="
+if command -v lean >/dev/null 2>&1; then
+  # Fetches Rule30PrizeKit at pinned commit 092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814 if needed.
+  # The kit is not redistributed; no kit code is included in this repository.
+  # Needs git and network access on the first run. LeftSettling.lean and PeriodicWhiteWitness.lean are MIT.
+  # Both files prove their results in the namespace LeftSettling; the second builds independently of the first.
+  bash lean/build_v1_2.sh
+else
+  echo "Skipped: lean is not on PATH. The Lean proofs are optional."
+fi
+echo
+
 echo "All checks passed."

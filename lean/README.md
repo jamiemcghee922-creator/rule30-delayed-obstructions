@@ -58,3 +58,32 @@ In `UpperW5.lean`, `W5_certificate` additionally combines two statements in one 
 ## Licence
 
 The Lean files are under the MIT License, like `scripts/`. See `../LICENSE`.
+
+## Lean proofs for Section 4.7 (added in v1.2.0)
+
+`LeftSettling.lean` proves the left-diagonal settling results of Section 4.7: `no_white_gap_six`, `no_white_gap_seven`, `white_spacing_eight`, `whiteCount_bound_eight`, `frontBound_le_pow_div_eight` and `left_settling_log_lower_bound_eight`, together with the earlier gap-6 versions `white_spacing_seven`, `whiteCount_bound_seven`, `frontBound_le_pow_div_seven` and `left_settling_log_lower_bound_seven`. All of them are in the namespace `LeftSettling`. Both count bounds are derived from the general lemma `LeftSettling.count_of_separated_whites`.
+
+`LeftSettling.lean` imports `Ruliology.CellularAutomata.Rule30WhiteSpacing`. `PeriodicWhiteWitness.lean` is a separate file that imports only `Ruliology.CellularAutomata.Rule30Diagonals`; both use plain `import` statements. It proves `LeftSettling.periodic_white_witness`, the lemma used in the conditional remark of Section 4.7.
+
+The exclusions of gaps 6 and 7 improve the leading coefficient of the logarithmic settling bound from 6 to 8. The baseline coefficient 6 already follows from the kit's `Rule30WhiteSpacing.whiteCount_bound`, combined with `Rule30FrontLaw.frontBound_le_periodSum` and `Rule30WhiteRunLogMargin.left_driver`.
+
+Both files import kit modules. The build fetches `WolframInstitute/Rule30PrizeKit` at the pinned commit `092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814` (main, committed 30 December 2026, 21:21 ACST) into `lean/vendor/`, which is git-ignored. The kit is not redistributed, and no kit code is included in this repository. `LeftSettling.lean` and `PeriodicWhiteWitness.lean` are under the MIT licence, like the rest of `lean/`. See the kit repository for the terms of the fetched kit.
+
+### Build
+
+Requirements: Lean 4.35.0 on PATH, as for Section 4.6, plus git and network access for the first build. No lake project or Mathlib is needed.
+
+From the repository root:
+
+```bash
+cd lean
+bash build_v1_2.sh
+```
+
+If `lean/vendor/` is missing, `build_v1_2.sh` runs `lean/fetch_kit.sh`, which clones the kit and checks out the pinned commit. It stops with an error if the checkout is not at that commit or if its tracked files have been modified. The script then compiles the 23 kit modules in the import closure of `Rule30WhiteSpacing`, in dependency order, from `lean/vendor/lean/`, and compiles `LeftSettling.lean` and `PeriodicWhiteWitness.lean`. Later builds reuse the existing checkout. To fetch a fresh copy, remove `lean/vendor/`.
+
+Append the entries in `lean/.gitignore_v1.2_addition` to `lean/.gitignore` (or add `lean/vendor/` and `lean/vendor/lean/.olean/` to the repository's root `.gitignore`).
+
+Every command should exit with status 0. Both Section 4.7 files print the axioms used by their main theorems; only the standard axioms `propext`, `Classical.choice` and `Quot.sound` appear. There is no `sorry`, no `native_decide` and no custom axiom. `bash verify_all.sh` also runs this build if `lean` is on PATH.
+
+In a test on 31 December 2026, a clean build that started with no `lean/vendor/`, including the clone of the kit, took about 66 seconds. Times depend on the machine and the network.
