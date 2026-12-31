@@ -10,7 +10,7 @@ This repository contains the paper PDF, reproducible verification scripts, and d
 The note reports five partial structural results about Rule 30:
 
 1. Delayed hidden-boundary obstructions on the driven right half-plane.
-2. All-1 driver saturation: the number of boundary traces is exactly `min(L+1, 10)`.
+2. All-1 driver saturation: the number of boundary traces is exactly `min(L+1, 10)`. (The fact that the boundary is 0 from t = 9 was already proved as `nine_black` in the Wolfram Institute's Rule30PrizeKit; credit added in v1.0.2.)
 3. Exact maximum trace counts `M(L)` over finite ranges.
 4. No repeatable 2-choice gadget of period at most 8 survives 5 blocks.
 5. A finite-support centre-word threshold: every centre word of length `W+1` occurs, and for `W = 0..8` some word of length `W+2` does not.

@@ -123,6 +123,8 @@ The proof has four steps: no two 1s in a row; two 0s in a row lock the boundary 
 
 Because the driver is always 1, no pin is ever imposed, so the count is the same in the pinned and unconstrained models.
 
+**Prior work (credit added in v1.0.2).** The second statement, $r(t) = 0$ for all $t \ge 9$, was already proved in Lean before this paper: `nine_black` in the Wolfram Institute's Rule30PrizeKit (`Rule30FiniteBlackRuns.lean`, first committed 17 October 2026) shows that if a column is black at nine consecutive times, the column to its right is white at the next time. Applied to the driver column, this gives the boundary 0 at every $t \ge 9$. The kit attributes the argument to Jen (1986). The exact trace count $N(1^L) = \min(L+1, 10)$ is not stated there.
+
 For contrast, on the left half-plane every driver allows all $2^L$ traces. That difference comes from left-permutivity, which is already known.
 
 The script `scripts/all1_and_centre_words.py` enumerates the realisable traces for $L = 1..20$ and checks both the count and the list of ten traces.
@@ -177,6 +179,8 @@ The script `scripts/delayed_and_gadgets.py` re-checks these three gadgets: each 
 **Lower bound (proved for all $W$).** For every $W \ge 0$, all $2^{W+1}$ centre-column words of length $W+1$ are produced by starting rows supported on $[-W, W]$. So $L_{\text{forb}}(W) \ge W + 2$ for every $W \ge 0$.
 
 *Proof idea.* Given the wanted word $c(0..W)$, set the right side $x(0, 1..W) = 0$. Evolving the right half-plane, which starts at zero, with the centre column $c$ as its left driver, determines $x(t, 1)$ for $t < W$. Left-permutivity, $x(t, -1) = x(t+1, 0) \oplus (x(t, 0) \lor x(t, 1))$, then fixes the left side $x(0, -W..-1)$ uniquely. The result is supported on $[-W, W]$ and produces the wanted word.
+
+*Prior work (credit added in v1.0.2).* This lower bound also follows directly from `column_realizable_unique` in the Wolfram Institute's Rule30PrizeKit (`Rule30Realization.lean`, first committed 16 October 2026), combined with the light-cone property, so it should be read as a known consequence of left-permutivity rather than a new result.
 
 The script `scripts/lower_bound_construction.py` carries out this construction for every word of length $W+1$, for $W = 0..6$ (254 words), and checks that the constructed row is supported on $[-W, W]$ and produces the wanted centre word.
 
@@ -241,6 +245,9 @@ Exact exhaustive sweeps and exact finite searches are listed under **Finite comp
 - Jamie McGhee, *The 36-Generation Hidden-Boundary Obstruction in Elementary Cellular Automaton Rule 30*, [https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
 
 **Published sources:**
+
+- Wolfram Institute, *Rule30PrizeKit* (Lean 4 library), [https://github.com/WolframInstitute/Rule30PrizeKit](https://github.com/WolframInstitute/Rule30PrizeKit): `Rule30FiniteBlackRuns.nine_black` (first committed 17 October 2026) and `Rule30Realization.column_realizable_unique` (first committed 16 October 2026).
+- E. Jen, "Global properties of cellular automata", *J. Stat. Phys.* 43 (1986) 219–242.
 
 - Dusty Galindo and Codex, "Which Rule 30 strip histories extend to the east?", prize submission [R30-20261125-0c0abf](https://www.wolframcloud.com/obj/rule-30-prize/Agents/status/R30-20261125-0c0abf), 25 November 2026.
 - David L. Condrey, "Finite Configurations Cannot Generate a Constant Trace in Rule 30", [arXiv:2609.09431](https://arxiv.org/abs/2609.09431), 8 September 2026.
