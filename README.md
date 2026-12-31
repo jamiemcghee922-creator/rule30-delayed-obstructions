@@ -1,8 +1,8 @@
 # Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
 
 **Author:** Jamie McGhee  
-**Date:** 31 December 2026 (ACST, UTC+9:30)  
-**Version:** v1.2.0
+**Date:** 1 January 2027 (ACST, UTC+9:30)  
+**Version:** v1.2.1
 
 This repository contains the paper PDF, reproducible verification scripts, and datasets for this research note.
 
