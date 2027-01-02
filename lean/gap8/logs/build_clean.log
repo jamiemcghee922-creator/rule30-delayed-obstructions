@@ -1,0 +1,20 @@
+mode: clean
+exit_reason: done
+total_wall_s: 1449.08
+peak_combined_rss_kb: 3774880
+peak_combined_rss_mib: 3686.4
+stages:
+  kit: wall=6.14s peak_rss=350.1 MiB
+  core: wall=17.47s peak_rss=602.2 MiB
+  profile_enum_parts: wall=63.43s peak_rss=3686.4 MiB
+  profile_enum: wall=0.73s peak_rss=490.9 MiB
+  orbit_leaves: wall=1359.76s peak_rss=2963.1 MiB
+  orbit_aggs: wall=0.64s peak_rss=1383.5 MiB
+  main: wall=0.63s peak_rss=467.5 MiB
+  axioms: wall=0.26s
+axiom_output:
+'Gap8Cert.no_gap8_evWhite_period16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap8Cert.gap8_profile_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap8Cert.five_period16_profiles_never_reach_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap8Cert.period8_control_never_reaches_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gap8Cert.seed_reaches_edge_of_evWhite' depends on axioms: [propext, Quot.sound]

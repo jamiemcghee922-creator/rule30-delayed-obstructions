@@ -1,0 +1,72 @@
+{
+ "note": "Large raw outputs are not included; regenerate them with the commands in README.md.",
+ "files": [
+  {
+   "name": "150k_main_rows.jsonl",
+   "bytes": 29085525,
+   "sha256": "fcd3ac6d553b0eb90716d6abb9a44f551a7178a2ba10e1f12480a6d9042a373a"
+  },
+  {
+   "name": "150k_check_rows.jsonl",
+   "bytes": 29100977,
+   "sha256": "fa31dbe6adc2030842e3d1a92da0014eb8a69f46bdb902e1e082b06be6616d8e"
+  },
+  {
+   "name": "ext150k_front.csv",
+   "bytes": 6304300,
+   "sha256": "4c2039271af15893f78a086de2da3822feb68ad6bfa64b6021d40ee67899152f"
+  }
+ ],
+ "source_hashes_of_included_files": {
+  "diag.c": {
+   "original_sha256": "72402790d34170a10a7a9f126d40f3185d9118ec7b5740f00d5bca208031f365",
+   "copied_sha256": "3cb11a886cd2a0a93b152de1b4cefb9aaf84095f69ea5f645e0c1ddd34a3d72c",
+   "changed": true
+  },
+  "front.c": {
+   "original_sha256": "0f30100ed96a372ba2aed03ca93fb03dc17cffcc979380ecddb65cafeba41396",
+   "copied_sha256": "0f30100ed96a372ba2aed03ca93fb03dc17cffcc979380ecddb65cafeba41396",
+   "changed": false
+  },
+  "analyze_150k.py": {
+   "original_sha256": "b76f812797f702a4cb233aed82dd4cc43010337de1e9944b0d4530c50626c89f",
+   "copied_sha256": "4ead39cb8ca9d6ef5d15e4d77d1371e3e23ab3a6074dc63188326e8ac2c0de80",
+   "changed": true
+  },
+  "crosscheck_150k.py": {
+   "original_sha256": "c1ac712384992b799cd5237e9b203697d565bfcaea67af4d1a4e68871328dbcb",
+   "copied_sha256": "c1ac712384992b799cd5237e9b203697d565bfcaea67af4d1a4e68871328dbcb",
+   "changed": false
+  },
+  "summary_150k.json": {
+   "original_sha256": "89ce09a222b284163bac98dbfd720f30df917e3c6fe7bfab7de4f5c50b3a879a",
+   "copied_sha256": "89ce09a222b284163bac98dbfd720f30df917e3c6fe7bfab7de4f5c50b3a879a",
+   "changed": false
+  },
+  "crosscheck_150k.json": {
+   "original_sha256": "064d6649d6149341654f9be4fc6b999ec01910a5f12915819583b0547c04087d",
+   "copied_sha256": "064d6649d6149341654f9be4fc6b999ec01910a5f12915819583b0547c04087d",
+   "changed": false
+  },
+  "ext150k_front.json": {
+   "original_sha256": "e3db925618a086d63b0de4cb30d1c39f15470a97f5bd5693258aedb5786064ef",
+   "copied_sha256": "e3db925618a086d63b0de4cb30d1c39f15470a97f5bd5693258aedb5786064ef",
+   "changed": false
+  },
+  "oeis_check_150k.json": {
+   "original_sha256": "ffd4cb16408840f9140ed16d381d6ebf11ffa8306444e929252d986b43f5bf85",
+   "copied_sha256": "ffd4cb16408840f9140ed16d381d6ebf11ffa8306444e929252d986b43f5bf85",
+   "changed": false
+  },
+  "oeis_b363345.txt": {
+   "original_sha256": "7a716c0107f78d8c6a2744e79799374ac333740af599a334433bd3308f7cea81",
+   "copied_sha256": "7a716c0107f78d8c6a2744e79799374ac333740af599a334433bd3308f7cea81",
+   "changed": false
+  },
+  "oeis_b364240.txt": {
+   "original_sha256": "66725c2cd2d2b1d453ad63bdf827c7166ed3720207147c038e0f03d9c5f6cb87",
+   "copied_sha256": "66725c2cd2d2b1d453ad63bdf827c7166ed3720207147c038e0f03d9c5f6cb87",
+   "changed": false
+  }
+ }
+}

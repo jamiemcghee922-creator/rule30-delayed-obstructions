@@ -1,0 +1,642 @@
+[
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 0,
+  "start": "f9240000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000ff90"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 1,
+  "start": "f2490000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000ff21"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 2,
+  "start": "e4930000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000fe43"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 3,
+  "start": "c9270000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000fc87"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 4,
+  "start": "924f0000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000f90f"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 5,
+  "start": "249f0000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000f21f"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 6,
+  "start": "493e0000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000e43f"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 7,
+  "start": "927c0000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "0000c87f"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 8,
+  "start": "24f90000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "000090ff"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 9,
+  "start": "49f20000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "000021ff"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 10,
+  "start": "93e40000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "000043fe"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 11,
+  "start": "27c90000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "000087fc"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 12,
+  "start": "4f920000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "00000ff9"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 13,
+  "start": "9f240000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "00001ff2"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 14,
+  "start": "3e490000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "00003fe4"
+ },
+ {
+  "name": "gap8_0010010010011111",
+  "rotation": 15,
+  "start": "7c920000",
+  "result": "RULED OUT",
+  "steps": 11165428,
+  "repeat_state": "00007fc8"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 0,
+  "start": "e7240000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "00002be2"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 1,
+  "start": "ce490000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "000057c4"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 2,
+  "start": "9c930000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000af88"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 3,
+  "start": "39270000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "00005f11"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 4,
+  "start": "724e0000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000be22"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 5,
+  "start": "e49c0000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "00007c45"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 6,
+  "start": "c9390000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000f88a"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 7,
+  "start": "92730000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000f115"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 8,
+  "start": "24e70000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000e22b"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 9,
+  "start": "49ce0000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000c457"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 10,
+  "start": "939c0000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "000088af"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 11,
+  "start": "27390000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000115f"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 12,
+  "start": "4e720000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "000022be"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 13,
+  "start": "9ce40000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "0000457c"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 14,
+  "start": "39c90000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "00008af8"
+ },
+ {
+  "name": "gap8_0010010011100111",
+  "rotation": 15,
+  "start": "73920000",
+  "result": "RULED OUT",
+  "steps": 13994373,
+  "repeat_state": "000015f1"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 0,
+  "start": "ffe40000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000457c"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 1,
+  "start": "ffc90000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "00008af8"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 2,
+  "start": "ff930000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "000015f1"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 3,
+  "start": "ff270000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "00002be2"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 4,
+  "start": "fe4f0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "000057c4"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 5,
+  "start": "fc9f0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000af88"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 6,
+  "start": "f93f0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "00005f11"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 7,
+  "start": "f27f0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000be22"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 8,
+  "start": "e4ff0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "00007c45"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 9,
+  "start": "c9ff0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000f88a"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 10,
+  "start": "93ff0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000f115"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 11,
+  "start": "27ff0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000e22b"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 12,
+  "start": "4ffe0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000c457"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 13,
+  "start": "9ffc0000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "000088af"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 14,
+  "start": "3ff90000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "0000115f"
+ },
+ {
+  "name": "gap8_0010011111111111",
+  "rotation": 15,
+  "start": "7ff20000",
+  "result": "RULED OUT",
+  "steps": 13770509,
+  "repeat_state": "000022be"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 0,
+  "start": "ff9c0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000115f"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 1,
+  "start": "ff390000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "000022be"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 2,
+  "start": "fe730000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000457c"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 3,
+  "start": "fce70000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "00008af8"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 4,
+  "start": "f9cf0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "000015f1"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 5,
+  "start": "f39f0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "00002be2"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 6,
+  "start": "e73f0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "000057c4"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 7,
+  "start": "ce7f0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000af88"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 8,
+  "start": "9cff0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "00005f11"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 9,
+  "start": "39ff0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000be22"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 10,
+  "start": "73fe0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "00007c45"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 11,
+  "start": "e7fc0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000f88a"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 12,
+  "start": "cff90000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000f115"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 13,
+  "start": "9ff30000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000e22b"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 14,
+  "start": "3fe70000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "0000c457"
+ },
+ {
+  "name": "gap8_0011100111111111",
+  "rotation": 15,
+  "start": "7fce0000",
+  "result": "RULED OUT",
+  "steps": 14973777,
+  "repeat_state": "000088af"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 0,
+  "start": "fe7c0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "000039b7"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 1,
+  "start": "fcf90000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000736e"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 2,
+  "start": "f9f30000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000e6dc"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 3,
+  "start": "f3e70000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000cdb9"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 4,
+  "start": "e7cf0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "00009b73"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 5,
+  "start": "cf9f0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "000036e7"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 6,
+  "start": "9f3f0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "00006dce"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 7,
+  "start": "3e7f0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000db9c"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 8,
+  "start": "7cfe0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000b739"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 9,
+  "start": "f9fc0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "00006e73"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 10,
+  "start": "f3f90000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000dce6"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 11,
+  "start": "e7f30000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000b9cd"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 12,
+  "start": "cfe70000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000739b"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 13,
+  "start": "9fcf0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000e736"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 14,
+  "start": "3f9f0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "0000ce6d"
+ },
+ {
+  "name": "gap8_0011111001111111",
+  "rotation": 15,
+  "start": "7f3e0000",
+  "result": "RULED OUT",
+  "steps": 11096977,
+  "repeat_state": "00009cdb"
+ }
+]

@@ -1,0 +1,18 @@
+[
+ {"name": "neg_period8_00100111_embedded", "rotation": 0, "start": "e4e40000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00001717"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 1, "start": "c9c90000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00002e2e"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 2, "start": "93930000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00005c5c"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 3, "start": "27270000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000b8b8"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 4, "start": "4e4e0000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00007171"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 5, "start": "9c9c0000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000e2e2"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 6, "start": "39390000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000c5c5"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 7, "start": "72720000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00008b8b"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 8, "start": "e4e40000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00001717"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 9, "start": "c9c90000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00002e2e"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 10, "start": "93930000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00005c5c"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 11, "start": "27270000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000b8b8"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 12, "start": "4e4e0000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00007171"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 13, "start": "9c9c0000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000e2e2"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 14, "start": "39390000", "result": "RULED OUT", "steps": 4447, "repeat_state": "0000c5c5"},
+ {"name": "neg_period8_00100111_embedded", "rotation": 15, "start": "72720000", "result": "RULED OUT", "steps": 4447, "repeat_state": "00008b8b"}
+]

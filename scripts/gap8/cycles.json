@@ -1,0 +1,44 @@
+{
+ "neg_period8_00100111": {
+  "cycle_entry": "0000ca7b",
+  "cycle_min": "000001e6",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ },
+ "neg_period8_00100111_embedded": {
+  "cycle_entry": "00001717",
+  "cycle_min": "00000a0a",
+  "cycle_len_walk": 4064,
+  "edge_on_cycle": false
+ },
+ "gap8_0010010010011111": {
+  "cycle_entry": "0000ff90",
+  "cycle_min": "000000f3",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ },
+ "gap8_0010010011100111": {
+  "cycle_entry": "00002be2",
+  "cycle_min": "000001e6",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ },
+ "gap8_0010011111111111": {
+  "cycle_entry": "0000457c",
+  "cycle_min": "00000353",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ },
+ "gap8_0011100111111111": {
+  "cycle_entry": "0000115f",
+  "cycle_min": "000000f3",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ },
+ "gap8_0011111001111111": {
+  "cycle_entry": "000039b7",
+  "cycle_min": "000000f3",
+  "cycle_len_walk": 10898900,
+  "edge_on_cycle": false
+ }
+}

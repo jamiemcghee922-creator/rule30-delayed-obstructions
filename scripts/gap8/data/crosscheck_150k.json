@@ -1,0 +1,88 @@
+{
+ "rows": 150001,
+ "leftover": 0,
+ "diag_front_mismatches": 0,
+ "word_cyclic_mismatches": 0,
+ "cyclic_gt_linear": 17381,
+ "sum_recomputation_errors": 0,
+ "onset_gt_frontBound": 0,
+ "frontBound_gt_sum": 0,
+ "max_ratio": 2.02697320782042,
+ "max_ratio_k": 11048,
+ "frontBound_at_max_ratio": 22394,
+ "selected": {
+  "0": {
+   "j": 0,
+   "period": 1,
+   "onset": 0,
+   "ev_white": 0,
+   "cyclic": 0,
+   "linear": 0,
+   "frontBound": 0,
+   "bound": 1,
+   "sum_front_lower": 1
+  },
+  "1": {
+   "j": 1,
+   "period": 1,
+   "onset": 1,
+   "ev_white": 0,
+   "cyclic": 0,
+   "linear": 0,
+   "frontBound": 1,
+   "bound": 2,
+   "sum_front_lower": 2
+  },
+  "87867": {
+   "j": 87867,
+   "period": 32,
+   "onset": 117324,
+   "ev_white": 0,
+   "cyclic": 6,
+   "linear": 6,
+   "frontBound": 176968,
+   "bound": 407179,
+   "sum_front_lower": 407172
+  },
+  "90000": {
+   "j": 90000,
+   "period": 32,
+   "onset": 120086,
+   "ev_white": 0,
+   "cyclic": 2,
+   "linear": 2,
+   "frontBound": 181212,
+   "bound": 418880,
+   "sum_front_lower": 418873
+  },
+  "150000": {
+   "j": 150000,
+   "period": 32,
+   "onset": 199429,
+   "ev_white": 0,
+   "cyclic": 6,
+   "linear": 6,
+   "frontBound": 301413,
+   "bound": 750324,
+   "sum_front_lower": 750317
+  }
+ },
+ "white_or_period1_words": {
+  "0": "1",
+  "1": "1",
+  "2": "0",
+  "4": "1",
+  "7": "0",
+  "9": "1",
+  "28": "0",
+  "30": "1",
+  "399": "0",
+  "401": "1",
+  "53207": "0",
+  "53209": "1",
+  "58286": "0",
+  "58288": "1",
+  "87866": "0",
+  "87868": "1"
+ }
+}

@@ -1,0 +1,18 @@
+OK   rerun/controls.json identical to stored controls.json (80 records)
+OK   rerun/neg8.json identical to stored neg8.json (16 records)
+OK   rerun/five.json identical to stored five.json (80 records)
+OK   rerun/verify.json identical to stored verify.json (176 records)
+OK   decide.c and verify.c agree on all records: 176 decide, 176 verify, 0 mismatches
+OK   image of backward map 4294934528 = 2^32 - 32768; probe says: image_size 4294934528
+OK   decision.json profile 0010010010011111: RULED OUT 16/16, steps 11165428, tail 266528, cycle 10898900
+OK   decision.json profile 0010010011100111: RULED OUT 16/16, steps 13994373, tail 3095473, cycle 10898900
+OK   decision.json profile 0010011111111111: RULED OUT 16/16, steps 13770509, tail 2871609, cycle 10898900
+OK   decision.json profile 0011100111111111: RULED OUT 16/16, steps 14973777, tail 4074877, cycle 10898900
+OK   decision.json profile 0011111001111111: RULED OUT 16/16, steps 11096977, tail 198077, cycle 10898900
+OK   decision.json control neg_period8_00100111_embedded: RULED OUT at step 4447, tail 383, cycle 4064
+OK   decision.json control neg_period8_00100111: RULED OUT at step 11623513, tail 724613, cycle 10898900
+OK   decision.json control pos_D2: COMPATIBLE at step 2, tail 4, cycle 1
+OK   decision.json control pos_D7: COMPATIBLE at step 7, tail 9, cycle 1
+OK   decision.json control pos_D28: COMPATIBLE at step 28, tail 30, cycle 1
+OK   decision.json control edge_D0: COMPATIBLE at step 0, tail 2, cycle 1
+RESULT: PASS (0 failures)

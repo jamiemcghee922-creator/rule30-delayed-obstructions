@@ -1,8 +1,8 @@
 # Five Structural Findings on Rule 30 Hidden-Boundary Obstructions and Centre-Column Constraints
 
 **Author:** Jamie McGhee  
-**Date:** 1 January 2027 (ACST, UTC+9:30)  
-**Version:** v1.2.1
+**Date:** 2 January 2027 (ACST, UTC+9:30)  
+**Version:** v1.3.0
 
 This repository contains the paper PDF, reproducible verification scripts, and datasets for this research note.
 
@@ -18,6 +18,10 @@ The note reports five partial structural results about Rule 30:
 
 Added in v1.2.0 (Section 4.7): for single-seed Rule 30, no two eventually white left diagonals are 6 or 7 apart, and the leading coefficient of the logarithmic lower bound on the settled left front improves from 6 to 8. Proved in Lean (`lean/LeftSettling.lean` and `lean/PeriodicWhiteWitness.lean`). This is a constant-factor improvement, not a prize result.
 
+Added in v1.3.0 (Section 4.8, VERIFIED (Lean) by `Gap8Cert.no_gap8_evWhite_period16`): for single-seed Rule 30 there is no $j$ such that $D_j$ and $D_{j+8}$ are both eventually white left diagonals and the eventual tail of $D_{j+1}$ has a period dividing 16. The programs are in `scripts/gap8/`; related Lean source files are in `lean/gap8/`. The measurement of settled white runs to depth 150,000 is in `scripts/gap8/data/`. This does not improve the settling bounds of Section 4.7 and is not a prize result.
+
+Added in v1.3.0 (Section 4.9, VERIFIED (Lean) by `Gaps9To12.no_gaps_9_12_evWhite`): for single-seed Rule 30, for every $g$ in {9, 10, 11, 12} and every $j$, the left diagonals $D_j$ and $D_{j+g}$ are not both eventually white. There is no restriction on periods, and the diagonals between the pair are unconstrained. The Lean sources are in `lean/gaps9-12/`. Gap 8 at tail period 32 or more, and gaps 13 and larger, remain open. This is not a prize result.
+
 These are **partial structural results**. They are **not** a solution of any of the three Wolfram Rule 30 Prize problems. The single-seed centre-column questions remain open.
 
 The earlier 36-generation obstruction, used here only as background, is published at [https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction](https://github.com/jamiemcghee922-creator/rule30-36gen-obstruction).
@@ -31,6 +35,9 @@ The earlier 36-generation obstruction, used here only as background, is publishe
 | `scripts/` | Reproduction scripts, using relative paths |
 | `results/` | Output written by `verify_all.sh` |
 | `lean/` | Lean 4 proofs of the exact missing centre words in Section 4.6, and of the left-diagonal settling results in Section 4.7 (added in v1.2.0), with build instructions |
+| `scripts/gap8/` | Section 4.8 programs, the depth-150,000 white-run measurement, and their results (added in v1.3.0) |
+| `lean/gap8/` | Lean source files concerning Section 4.8, with build instructions (added in v1.3.0) |
+| `lean/gaps9-12/` | Lean source files for Section 4.9, with build instructions (added in v1.3.0) |
 | `verify_all.sh` | One-command check of the key finite claims |
 | `LICENSE` | MIT for the code; CC BY 4.0 for the note |
 | `SHA256SUMS.txt` | Checksums of the packaged files |

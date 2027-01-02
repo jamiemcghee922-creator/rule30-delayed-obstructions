@@ -1,0 +1,33 @@
+{
+ "fetched": "2027-01-01 ACST",
+ "label": "computed",
+ "http_status": {
+  "oeis_A363345.txt": 200,
+  "oeis_A364239.txt": 200,
+  "oeis_A364240.txt": 200,
+  "oeis_b363345.txt": 200,
+  "oeis_b364240.txt": 200
+ },
+ "identical_to_saved_copies": true,
+ "A364240_white": [
+  2,
+  7,
+  28,
+  399
+ ],
+ "computed_white_below_1000": [
+  2,
+  7,
+  28,
+  399
+ ],
+ "all_fields_except_periods_after_onset_compared": 150001,
+ "all_fields_except_periods_after_onset_mismatches": 1,
+ "mismatch_detail": {
+  "j": 7,
+  "field": "leading_white",
+  "main": 500001,
+  "check": 1000001,
+  "explanation": "D_7 is white for the whole simulated range, so leading_white equals the window length. This field is not part of the certification."
+ }
+}

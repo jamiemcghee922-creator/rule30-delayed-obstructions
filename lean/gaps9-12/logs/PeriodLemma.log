@@ -1,0 +1,8 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true -o PeriodLemma.olean PeriodLemma.lean
+LEAN_PATH: <build-root>/kit/oleans:<build-root>/lean
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.456
+peak_rss_mib: 488.33

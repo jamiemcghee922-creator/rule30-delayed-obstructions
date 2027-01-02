@@ -1,0 +1,13 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true AxiomCheckTailWalk.lean
+LEAN_PATH: <build-root>/kit/oleans:<build-root>/lean
+'Gaps9To12.D_bwd' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.evalPair_testBit_eq_lane' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.evalLane_packNat_eq_lane' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.tail_walk_bridge' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.gap9_tail_walk_bridge' depends on axioms: [propext, Quot.sound]
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.243
+peak_rss_mib: 455.56

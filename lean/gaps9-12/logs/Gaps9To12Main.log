@@ -1,0 +1,8 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true -o Gaps9To12Main.olean Gaps9To12Main.lean
+LEAN_PATH: <build-root>/kit/oleans:<build-root>/lean
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.262
+peak_rss_mib: 454.98

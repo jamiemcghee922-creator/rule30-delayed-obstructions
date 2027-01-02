@@ -1,0 +1,30 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true AxiomCheckMain.lean
+LEAN_PATH: <build-root>/kit/oleans:<build-root>/lean
+'Gaps9To12.no_gap_9_evWhite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.no_gap_10_evWhite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.no_gap_11_evWhite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.no_gap_12_evWhite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.no_gaps_9_12_evWhite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.tail_walk_bridge' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.walk_cert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Gaps9To12.leastEvPeriod_dvd' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.not_dvd_two_pow_of_odd' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.leastEvPeriod_of_periodic_tail' depends on axioms: [propext, Quot.sound]
+'Gaps9To12.cert9_dead' depends on axioms: [propext]
+'Gaps9To12.cert9_rank' depends on axioms: [propext]
+'Gaps9To12.cert9_cycles' depends on axioms: [propext]
+'Gaps9To12.cert10_dead' depends on axioms: [propext]
+'Gaps9To12.cert10_rank' depends on axioms: [propext]
+'Gaps9To12.cert10_cycles' depends on axioms: [propext]
+'Gaps9To12.cert11_dead' depends on axioms: [propext]
+'Gaps9To12.cert11_rank' depends on axioms: [propext]
+'Gaps9To12.cert11_cycles' depends on axioms: [propext]
+'Gaps9To12.cert12_dead' depends on axioms: [propext]
+'Gaps9To12.cert12_rank' depends on axioms: [propext]
+'Gaps9To12.cert12_cycles' depends on axioms: [propext]
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.230
+peak_rss_mib: 462.05

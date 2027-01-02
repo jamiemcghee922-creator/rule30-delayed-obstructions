@@ -1,0 +1,54 @@
+start: 2027-01-01 23:44:26 ACST
+command: ulimit -v 6000000; bash scripts/build_white_run_sum.sh
+kit: 092f5dc2b36e19c230da24ac9d1dd3b5e6ba9814
+note: a first attempt with Lean's default thread count aborted under this limit (failed to create thread); this build uses lean -j 1.
+ulimit -v: 6000000
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+kit/Ruliology/CellularAutomata/Rule30Diagonals.lean: OK
+kit/Ruliology/CellularAutomata/Rule30FrontLaw.lean: OK
+kit/Ruliology/CellularAutomata/Rule30Jen.lean: OK
+kit/Ruliology/CellularAutomata/Rule30LeftReset.lean: OK
+kit/Ruliology/CellularAutomata/Rule30Prize.lean: OK
+a57f6f6eb8f0184a305452a01d91f9b1bd7c3192165bab39252a7fbd61592b73  lean/FrontBoundWhiteRunSum.lean
+7619a32301a961dd6e49fd7b0387863747c8004c4f55adfb8ec69c4d51ec6a86  lean/AxiomCheckWhiteRunSum.lean
+== forbidden constructs ==
+none found
+== build kit Rule30Jen ==
+== build kit Rule30Prize ==
+== build kit Rule30Diagonals ==
+== build kit Rule30FrontLaw ==
+== build kit Rule30LeftReset ==
+== build FrontBoundWhiteRunSum ==
+== axioms ==
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.WhiteRunBoundedFrom' does not depend on any axioms
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.whiteRunSum' does not depend on any axioms
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.whiteRunSum_mono' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.evWhite_from_frontBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.exists_black_after' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.frontBound_step_le_whiteRun' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.frontBound_step_white_gate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.frontBound_le_whiteRunSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.white_forever_of_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.hg_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.frontBound_le_whiteRunSum_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.whiteRunSum_pow' depends on axioms: [propext, Quot.sound]
+'Ruliology.CellularAutomata.FrontBoundWhiteRunSum.frontBound_le_two_pow_of_whiteRunSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+== exit 0 ==
+exit: 0
+end: 2027-01-01 23:44:33 ACST

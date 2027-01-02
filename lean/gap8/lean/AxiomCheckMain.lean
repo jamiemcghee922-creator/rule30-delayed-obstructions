@@ -1,0 +1,7 @@
+import Gap8Main
+
+#print axioms Gap8Cert.no_gap8_evWhite_period16
+#print axioms Gap8Cert.gap8_profile_classification
+#print axioms Gap8Cert.five_period16_profiles_never_reach_edge
+#print axioms Gap8Cert.period8_control_never_reaches_edge
+#print axioms Gap8Cert.seed_reaches_edge_of_evWhite

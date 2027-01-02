@@ -1,0 +1,9 @@
+import Period8Control
+
+#print axioms Gap8Cert.never_reaches_of_tail_and_cycle
+#print axioms Gap8Cert.never_reaches_of_equivariant_iter
+#print axioms Gap8Cert.reachesAvoiding_of_avoidChunk
+#print axioms Gap8Cert.bwd_rot1
+#print axioms Gap8Cert.never_reaches_edge_all_rotations
+#print axioms Gap8Cert.period8_control_never_reaches_edge
+#print axioms Gap8Cert.period8_control_all_rotations

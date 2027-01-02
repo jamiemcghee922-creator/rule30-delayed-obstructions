@@ -1,0 +1,8 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true -o oleans/Ruliology/CellularAutomata/Rule30Diagonals.olean Ruliology/CellularAutomata/Rule30Diagonals.lean
+LEAN_PATH: <build-root>/kit/oleans
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.658
+peak_rss_mib: 334.66

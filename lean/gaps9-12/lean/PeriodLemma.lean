@@ -1,0 +1,133 @@
+import Ruliology.CellularAutomata.Rule30LeftReset
+
+/-!
+# PeriodLemma: Eventual periodicity, least eventual period divisibility, and non-dyadic periods
+
+Core Lean 4 only. Zero `sorry`, zero `admit`, zero `native_decide`.
+-/
+
+set_option autoImplicit false
+
+namespace Gaps9To12
+
+open Ruliology.CellularAutomata.Rule30LeftReset
+
+/-- `f` is eventually `p`-periodic (same notion as kit `EvPer`). -/
+def EvPeriodic (p : Nat) (f : Nat → Bool) : Prop :=
+  ∃ T : Nat, ∀ t : Nat, T ≤ t → f (t + p) = f t
+
+/-- `p` is the least positive eventual period of `f`. -/
+def LeastEvPeriod (f : Nat → Bool) (p : Nat) : Prop :=
+  0 < p ∧ EvPeriodic p f ∧ ∀ q : Nat, 0 < q → EvPeriodic q f → p ≤ q
+
+theorem periodic_add_mul {f : Nat → Bool} {T p : Nat}
+    (h : ∀ t, T ≤ t → f (t + p) = f t) :
+    ∀ k t, T ≤ t → f (t + p * k) = f t
+  | 0, t, _ => by simp
+  | k + 1, t, ht => by
+    have h1 : t + p * (k + 1) = (t + p * k) + p := by
+      rw [Nat.mul_succ]; omega
+    rw [h1, h (t + p * k) (by omega)]
+    exact periodic_add_mul h k t ht
+
+/-- **Standard lemma:** the least eventual period divides every positive eventual period. -/
+theorem leastEvPeriod_dvd {f : Nat → Bool} {p q : Nat}
+    (hp : LeastEvPeriod f p) (_hq : 0 < q) (heq : EvPeriodic q f) : p ∣ q := by
+  rcases hp with ⟨hp0, ⟨T1, hT1⟩, hmin⟩
+  rcases heq with ⟨T2, hT2⟩
+  by_cases hrem : q % p = 0
+  · exact Nat.dvd_of_mod_eq_zero hrem
+  · exfalso
+    have hr0 : 0 < q % p := by omega
+    have hrlt : q % p < p := Nat.mod_lt q hp0
+    have hev : EvPeriodic (q % p) f := by
+      refine ⟨max T1 T2, fun t ht => ?_⟩
+      have hmul := periodic_add_mul hT1 (q / p) (t + q % p) (by omega)
+      have hdecomp : p * (q / p) + q % p = q := Nat.div_add_mod q p
+      have hsum : t + q % p + p * (q / p) = t + q := by omega
+      rw [hsum, hT2 t (by omega)] at hmul
+      exact hmul.symm
+    have hle : p ≤ q % p := hmin (q % p) hr0 hev
+    omega
+
+/-- No odd integer `p > 1` divides a power of 2. -/
+theorem not_dvd_two_pow_of_odd {p : Nat} (hodd : p % 2 = 1) (hgt : 1 < p) :
+    ∀ k : Nat, ¬ p ∣ 2 ^ k
+  | 0, ⟨m, hm⟩ => by
+    have hm0 : m ≠ 0 := by intro h; subst h; simp at hm
+    have : p ≤ p * m := Nat.le_mul_of_pos_right p (by omega)
+    simp at hm
+    omega
+  | k + 1, ⟨m, hm⟩ => by
+    have heven : (p * m) % 2 = 0 := by
+      rw [← hm, Nat.pow_succ]
+      omega
+    have hm_even : m % 2 = 0 := by
+      rw [Nat.mul_mod, hodd] at heven
+      omega
+    have hdiv : 2 ^ k = p * (m / 2) := by
+      have hm2 : 2 * (m / 2) = m := by omega
+      rw [Nat.pow_succ, ← hm2] at hm
+      have : p * (2 * (m / 2)) = 2 * (p * (m / 2)) := by
+        rw [← Nat.mul_assoc, Nat.mul_comm p 2, Nat.mul_assoc]
+      omega
+    exact not_dvd_two_pow_of_odd hodd hgt k ⟨m / 2, hdiv⟩
+
+/-- If `f` has an odd least eventual period `p > 1`, then no `2 ^ k` is an eventual period of `f`. -/
+theorem not_evPeriodic_two_pow_of_leastEvPeriod {f : Nat → Bool} {p : Nat}
+    (hp : LeastEvPeriod f p) (hodd : p % 2 = 1) (hgt : 1 < p) (k : Nat) :
+    ¬ EvPeriodic (2 ^ k) f := by
+  intro hev
+  have hpos : 0 < 2 ^ k := Nat.two_pow_pos k
+  exact not_dvd_two_pow_of_odd hodd hgt k (leastEvPeriod_dvd hp hpos hev)
+
+/-- Any periodic sequence `w` with period `P > 0` satisfies `w (n % P) = w n`. -/
+theorem periodic_mod {w : Nat → Bool} {P : Nat}
+    (hper : ∀ i, w (i + P) = w i) (n : Nat) : w (n % P) = w n := by
+  have hmul : ∀ k i, w (i + P * k) = w i := fun k i =>
+    periodic_add_mul (T := 0) (fun t _ => hper t) k i (Nat.zero_le _)
+  have h := hmul (n / P) (n % P)
+  have hdecomp : P * (n / P) + n % P = n := Nat.div_add_mod n P
+  have hsum : n % P + P * (n / P) = n := by omega
+  rw [hsum] at h
+  exact h.symm
+
+/-- **Phase-invariant periodic-tail lemma:** if `f` eventually agrees with a `P`-periodic
+    sequence `w` having no smaller period `0 < q < P`, then `P` is the least eventual
+    period of `f`. -/
+theorem leastEvPeriod_of_periodic_tail {f w : Nat → Bool} {P T' : Nat}
+    (hP : 0 < P)
+    (hper : ∀ i, w (i + P) = w i)
+    (hagree : ∀ k, f (T' + k) = w k)
+    (hmin : ∀ q, 0 < q → q < P → ∃ i, i < P ∧ w i ≠ w ((i + q) % P)) :
+    LeastEvPeriod f P := by
+  refine ⟨hP, ?_, ?_⟩
+  · refine ⟨T', fun t ht => ?_⟩
+    have h1 : t = T' + (t - T') := by omega
+    have h2 : t + P = T' + ((t - T') + P) := by omega
+    rw [h2, hagree ((t - T') + P), hper (t - T'), ← hagree (t - T'), ← h1]
+  · intro q hq ⟨T2, hT2⟩
+    by_cases hle : P ≤ q
+    · exact hle
+    · exfalso
+      have hqlt : q < P := by omega
+      obtain ⟨i, _, hne⟩ := hmin q hq hqlt
+      let k := P * T2 + i
+      have hge : T2 ≤ T' + k := by
+        have : T2 ≤ P * T2 := Nat.le_mul_of_pos_left T2 hP
+        omega
+      have hfq := hT2 (T' + k) hge
+      have h1 : T' + k + q = T' + (k + q) := by omega
+      rw [h1, hagree (k + q), hagree k] at hfq
+      have hmul : ∀ m a, w (a + P * m) = w a := fun m a =>
+        periodic_add_mul (T := 0) (fun t _ => hper t) m a (Nat.zero_le _)
+      have hk1 : w k = w i := by
+        have : k = i + P * T2 := by omega
+        rw [this]; exact hmul T2 i
+      have hk2 : w (k + q) = w ((i + q) % P) := by
+        have : k + q = (i + q) + P * T2 := by omega
+        rw [this, hmul T2 (i + q), ← periodic_mod hper (i + q)]
+      rw [hk1, hk2] at hfq
+      exact hne hfq.symm
+
+end Gaps9To12

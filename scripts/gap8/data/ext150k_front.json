@@ -1,0 +1,1 @@
+{"JMAX": 150000, "T": 500000, "onset_gt_frontBound": 0, "frontBound_gt_sum": 0, "white_gate_black_after_front": 0, "overflow": 0, "diagonals_where_cyclic_gt_linear": 17381, "max_frontBound_over_k": 2.026973, "max_ratio_k": 11048, "max_frontBound": 301413, "elapsed_s": 166}

@@ -1,0 +1,8 @@
+cmd: taskset -c 0-3 lean -DwarningAsError=true -o TailWalk.olean TailWalk.lean
+LEAN_PATH: <build-root>/kit/oleans:<build-root>/lean
+
+---
+exit_code: 0
+exit_reason: done
+wall_s: 0.808
+peak_rss_mib: 509.39
